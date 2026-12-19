@@ -88,8 +88,72 @@ function thumbHTML(o) {
   h += '</' + tag + '>';
   return h;
 }
+
+/* ---------------- Miro & Quick Notes ---------------- */
+var MN = window.MICRO_NOTES || {};
+var SIR = window.SIR_LINKS || { strip: [], miro: [] };
+var mnOpen = {};
+try { mnOpen = JSON.parse(localStorage.getItem('mlst-mn-open') || '{}') || {}; } catch (e) { mnOpen = {}; }
+var VID_OF = {};
+DAYS.forEach(function (d) { d.blocks.forEach(function (b) { b.items.forEach(function (it) { if (it.type === 'video' && it.url) VID_OF[it.id] = ytId(it.url); }); }); });
+function vidOfItem(id) { return VID_OF[id] || ''; }
+function mnFlowHTML(flow) {
+  return '<div class="mn-flow">' + flow.map(function (f, i) {
+    return (i ? '<span class="mn-arrow">➜</span>' : '') + '<span class="mn-node n' + (i % 5) + '">' + esc(f) + '</span>';
+  }).join('') + '</div>';
+}
+function mnLinksHTML(n) {
+  var off = n.links.filter(function (l) { return l.kind === 'official'; });
+  var ref = n.links.filter(function (l) { return l.kind !== 'official'; });
+  var h = '';
+  h += '<div class="mn-sec mn-official"><div class="mn-h">🧑‍🏫 Sir ke Official Links (video description se)</div><div class="mn-chips">';
+  if (off.length) h += off.map(function (l) { return '<a class="mn-chip off" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>'; }).join('');
+  else h += '<span class="mn-none">Is video ki description mein Sir ka code/notes link nahi diya gaya</span>';
+  h += '<span class="mn-chip miro-missing" title="Description mein miro.com link nahi mila">🎨 Miro board: description mein public link nahi</span>';
+  h += '</div></div>';
+  if (ref.length) h += '<div class="mn-sec"><div class="mn-h">🔗 Companion links</div><div class="mn-chips">' + ref.map(function (l) { return '<a class="mn-chip" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>'; }).join('') + '</div></div>';
+  return h;
+}
+function mnCardHTML(vid, itemId) {
+  var n = MN[vid]; if (!n) return '';
+  var h = '<div class="mn-card">';
+  h += '<div class="mn-top"><span class="mn-key">' + esc(n.key) + '</span><span class="mn-src">Lecture description + chapters se quick notes</span></div>';
+  h += mnFlowHTML(n.flow);
+  h += '<div class="mn-tldr">⚡ ' + esc(n.tldr) + '</div>';
+  if (n.formula) h += '<div class="mn-formula">🧮 ' + esc(n.formula) + '</div>';
+  h += '<ul class="mn-points">' + n.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  h += mnLinksHTML(n);
+  if (n.chapters && n.chapters.length) {
+    h += '<details class="mn-ch"><summary>⏱ Chapters (' + n.chapters.length + ')</summary><div class="mn-chlist">' + n.chapters.map(function (c) {
+      var u = 'https://www.youtube.com/watch?v=' + vid + '&t=' + c.t + 's';
+      return '<a href="' + u + '" target="_blank" rel="noopener"><b>' + ms(c.t) + '</b> ' + esc(c.title) + '</a>';
+    }).join('') + '</div></details>';
+  }
+  h += '</div>';
+  return h;
+}
+function mnBlock(id) {
+  var vid = vidOfItem(id); if (!vid || !MN[vid]) return '';
+  var open = !!mnOpen[vid];
+  var n = MN[vid];
+  var hasOff = n.links.some(function (l) { return l.kind === 'official'; });
+  return '<div class="mn-wrap" data-mnwrap="' + vid + '"><button class="mn-toggle' + (open ? ' open' : '') + '" type="button" data-mntoggle="' + vid + '">' + (open ? '▾' : '▸') + ' 🎨 Miro & Quick Notes' + (hasOff ? ' <span class="mn-dot" title="Sir ka code/notes link hai">🧑‍🏫</span>' : '') + '</button>' +
+    '<div class="mn-body" data-mnbody="' + vid + '"' + (open ? '' : ' hidden') + '>' + (open ? mnCardHTML(vid, id) : '') + '</div></div>';
+}
+function mnToggle(vid) {
+  mnOpen[vid] = !mnOpen[vid];
+  try { localStorage.setItem('mlst-mn-open', JSON.stringify(mnOpen)); } catch (e) {}
+  $$('[data-mnbody="' + vid + '"]').forEach(function (b) { if (mnOpen[vid] && !b.innerHTML) b.innerHTML = mnCardHTML(vid); b.hidden = !mnOpen[vid]; });
+  $$('[data-mntoggle="' + vid + '"]').forEach(function (t) { t.classList.toggle('open', !!mnOpen[vid]); t.firstChild.nodeValue = (mnOpen[vid] ? '▾' : '▸') + ' 🎨 Miro & Quick Notes'; });
+}
+function sirStripHTML(compact) {
+  var h = '<div class="sir-strip' + (compact ? ' compact' : '') + '"><div class="sir-head">🎨 <b>Sir ke Official Notes & Links</b> <span class="sir-sub">Vizuara · Raj Dandekar</span></div>';
+  h += '<div class="mn-chips">' + SIR.strip.map(function (l) { return '<a class="mn-chip off" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>'; }).join('') + '</div>';
+  h += '<div class="sir-miro">🎨 <b>Miro boards:</b> ' + esc(SIR.note) + ' Har video ke code/notes Drive links us video ke "🎨 Miro & Quick Notes" mein hain. Agar Sir ne Miro link Telegram/members area mein diya hai, toh "➕ Apna Note / Video Jodo" se yahan attach kar sakte ho.</div>';
+  return h + '</div>';
+}
 function noteBlock(id, note, open, ph) {
-  return '<button class="note-toggle" type="button" data-notetoggle="' + esc(id) + '">' + (open ? '▾' : '▸') + ' 📝 Notes</button>' +
+  return '<button class="note-toggle" type="button" data-notetoggle="' + esc(id) + '">' + (open ? '▾' : '▸') + ' 📝 Apna Note</button>' +
     '<div class="note-area" data-notearea="' + esc(id) + '"' + (open ? '' : ' hidden') + '><textarea data-note="' + esc(id) + '" placeholder="' + ph + '">' + esc(note) + '</textarea><div class="note-saved">Auto-save ✓</div></div>';
 }
 function itemHTML(it) {
@@ -121,6 +185,7 @@ function itemHTML(it) {
     h += '<div class="item-meta"><span>' + meta.join('</span><span>') + '</span><button class="yt-link play-inline" type="button" data-play="' + esc(it.id) + '">▶ Play</button><a class="yt-link ext" data-ytout="' + esc(it.id) + '" href="' + esc(it.url) + '" target="_blank" rel="noopener">YouTube ↗</a></div>';
   }
   h += timerHTML(it.id);
+  if (it.type !== 'review') h += mnBlock(it.id);
   h += noteBlock(it.id, note, open, 'Is video ke baare mein 1-2 line note...');
   h += '</div></div></div>';
   return h;
@@ -232,6 +297,7 @@ function dayHTML(d, di) {
   h += rhythmHTML(di);
   h += '<div class="bar daybar" hidden><div class="bar-fill" data-dayfill style="width:' + pr.pct + '%"></div></div>';
   h += '</div>';
+  h += sirStripHTML(true);
   d.blocks.forEach(function (b, bi) {
     var allDone = b.items.length && b.items.every(function (it) { return isDone(it.id); });
     h += '<div class="block' + (allDone ? ' done' : '') + '" data-block="' + bi + '"><div class="block-head"><span class="block-n">' + (allDone ? '✅' : '◻') + ' Block ' + b.n + '</span><span class="block-time">' + esc(b.start) + ' – ' + esc(b.end) + '</span><span class="block-meta">' + (b.label === 'Night' ? '🌙' : b.label === 'Afternoon' ? '☀️' : '🌆') + ' ' + esc(b.label) + '</span>';
@@ -592,6 +658,7 @@ track.addEventListener('click', function (e) {
   if ((b = e.target.closest('[data-treset]'))) { tReset(b.dataset.treset); return; }
   if ((b = e.target.closest('[data-pip]'))) { var pid = b.dataset.pip; var pt = tget(pid); if (!(pt.running && activeId === pid) && !pt.finished) tStart(pid); else { activeId = activeId || pid; } openPip(); return; }
   if ((b = e.target.closest('[data-tplus]'))) { tPlus(b.dataset.tplus); return; }
+  if ((b = e.target.closest('[data-mntoggle]'))) { mnToggle(b.dataset.mntoggle); return; }
   if ((b = e.target.closest('[data-notetoggle]'))) {
     var nid = b.dataset.notetoggle; state.openNotes[nid] = !state.openNotes[nid]; saveSoon();
     var area = b.parentElement.querySelector('[data-notearea]'); area.hidden = !state.openNotes[nid];
@@ -872,6 +939,7 @@ function openPlayer(id) {
   autoStartTimer(id);
   refreshTimers();
   loadYT(function () { createOrLoad(src); });
+  var pm = $('#plMn'); if (pm) { var pv = src.vid || ytId(src.url); pm.innerHTML = (pv && MN[pv]) ? mnBlock(id) : ''; }
 }
 function createOrLoad(src) {
   if (!playerOpen) return;
@@ -1106,6 +1174,10 @@ function renderPip() {
   g('pTog').textContent = s.running ? '⏸ Pause' : '▶ Resume';
 }
 
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('#playerModal [data-mntoggle]'); if (b) mnToggle(b.dataset.mntoggle);
+});
+
 /* ---------------- init ---------------- */
 (function init() {
   var m = /#day-(\d)/.exec(location.hash || '');
@@ -1114,6 +1186,7 @@ function renderPip() {
   if (m) idx = +m[1] - 1;
   cur = idx >= 0 && idx < 9 ? idx : 0;
   restoreTimers();
+  if ($('#sirTop')) $('#sirTop').innerHTML = sirStripHTML(false);
   renderAll();
 })();
 })();

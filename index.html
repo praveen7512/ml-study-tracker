@@ -10,7 +10,7 @@
 <script>
 (function(){try{var t=localStorage.getItem('mlst-theme');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
 </script>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header class="topbar" id="topbar">
@@ -42,6 +42,8 @@
   </button>
   <nav class="strip" id="strip" aria-label="Din chuno"></nav>
 </header>
+
+<div class="sir-top" id="sirTop"></div>
 
 <main class="stage" id="stage">
   <div class="navrow">
@@ -88,6 +90,7 @@
     <div class="pl-frame" id="plFrame"><div id="ytHost"></div></div>
     <div class="pl-foot">
       <div class="pl-watch"><div class="pl-watch-fill" id="plWatchFill"></div></div>
+      <div class="pl-mn" id="plMn"></div>
       <div class="pl-foot-row">
         <span id="plWatchText">0% dekha</span>
         <button class="btn small ok" id="plDone" type="button">✓ Done</button>
@@ -151,6 +154,7 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="data.js"></script>
-<script src="app.js?v=3"></script>
+<script src="micro-notes.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
