@@ -1,0 +1,2834 @@
+{
+ "days": [
+  {
+   "date": "2026-12-19",
+   "short": "Sat 19 Dec",
+   "weekday": "Saturday",
+   "target": "NN 1–13, LLM 1–2",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "6:00 PM",
+     "end": "6:45 PM",
+     "label": "Evening/Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN1",
+       "type": "video",
+       "p": "NN",
+       "n": 1,
+       "title": "Lecture 1 - Neural Network from Scratch: Coding Neurons and Layers",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1717,
+       "fullSec": 1717,
+       "studySec": 1202,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1717,
+       "url": "https://www.youtube.com/watch?v=zrKpz9-AZ_E&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN2",
+       "type": "video",
+       "p": "NN",
+       "n": 2,
+       "title": "Lecture 2 - The beauty of numpy and dot product in coding neurons and layers",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 2421,
+       "fullSec": 2421,
+       "studySec": 1695,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2421,
+       "url": "https://www.youtube.com/watch?v=mK_PfqM88OY&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "6:55 PM",
+     "end": "7:40 PM",
+     "label": "Evening/Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN3",
+       "type": "video",
+       "p": "NN",
+       "n": 3,
+       "title": "Lecture 3 - Coding multiple neural network layers and stacking them together",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 788,
+       "fullSec": 788,
+       "studySec": 552,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 788,
+       "url": "https://www.youtube.com/watch?v=NxwM_eI0Qvk&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN4",
+       "type": "video",
+       "p": "NN",
+       "n": 4,
+       "title": "Lecture 4 - Implementing the Dense Layer Class in Python",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1524,
+       "fullSec": 1524,
+       "studySec": 1067,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1524,
+       "url": "https://www.youtube.com/watch?v=qFMpq46hEjE&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN5",
+       "type": "video",
+       "p": "NN",
+       "n": 5,
+       "title": "Lecture 5 - Broadcasting and array summation in Python",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1528,
+       "fullSec": 1528,
+       "studySec": 1070,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1528,
+       "url": "https://www.youtube.com/watch?v=rtFpq608aEo&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "7:50 PM",
+     "end": "8:35 PM",
+     "label": "Evening/Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN6",
+       "type": "video",
+       "p": "NN",
+       "n": 6,
+       "title": "Lecture 6 - Coding Neural Network Activation Functions from scratch",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 2596,
+       "fullSec": 2596,
+       "studySec": 1817,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2596,
+       "url": "https://www.youtube.com/watch?v=SP372QpruDg&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN7",
+       "type": "video",
+       "p": "NN",
+       "n": 7,
+       "title": "Lecture 7 - Coding one neural network forward pass in Python (no loss)",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 873,
+       "fullSec": 873,
+       "studySec": 611,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 873,
+       "url": "https://www.youtube.com/watch?v=r1cUcSgGbAI&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "8:45 PM",
+     "end": "9:30 PM",
+     "label": "Evening/Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN8",
+       "type": "video",
+       "p": "NN",
+       "n": 8,
+       "title": "Lecture 8 - Coding the cross entropy loss in Python (from scratch)",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 2643,
+       "fullSec": 2643,
+       "studySec": 1850,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2643,
+       "url": "https://www.youtube.com/watch?v=QgfINhYPnH0&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN9",
+       "type": "video",
+       "p": "NN",
+       "n": 9,
+       "title": "Lecture 9 - Introduction to Optimization in Neural Network training",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1626,
+       "fullSec": 1626,
+       "studySec": 1138,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1626,
+       "url": "https://www.youtube.com/watch?v=WVFMxpTD09w&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "9:40 PM",
+     "end": "10:25 PM",
+     "label": "Evening/Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN10",
+       "type": "video",
+       "p": "NN",
+       "n": 10,
+       "title": "Lecture 10 - Partial Derivatives and Gradient in Neural Networks",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1496,
+       "fullSec": 1496,
+       "studySec": 1047,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1496,
+       "url": "https://www.youtube.com/watch?v=Utvna4t0NmA&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN11",
+       "type": "video",
+       "p": "NN",
+       "n": 11,
+       "title": "Lecture 11 - Understand Chain Rule: The backbone of Neural Networks",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1268,
+       "fullSec": 1268,
+       "studySec": 888,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1268,
+       "url": "https://www.youtube.com/watch?v=_rVPkUag1YU&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "10:35 PM",
+     "end": "11:20 PM",
+     "label": "Evening/Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN12",
+       "type": "video",
+       "p": "NN",
+       "n": 12,
+       "title": "Lecture 12 - Backpropagation from scratch on a single neuron",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 2041,
+       "fullSec": 2041,
+       "studySec": 1429,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2041,
+       "url": "https://www.youtube.com/watch?v=iE1lccrHfok&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN13",
+       "type": "video",
+       "p": "NN",
+       "n": 13,
+       "title": "Lecture 13 - Backpropagation through an entire layer of neurons: from scratch",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1811,
+       "fullSec": 1811,
+       "studySec": 1268,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1811,
+       "url": "https://www.youtube.com/watch?v=wLLuNyZM8Sw&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "11:30 PM",
+     "end": "12:15 AM",
+     "label": "Evening/Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM1",
+       "type": "video",
+       "p": "LLM",
+       "n": 1,
+       "title": "Lecture 1: Building LLMs from scratch: Series introduction",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 968,
+       "fullSec": 968,
+       "studySec": 678,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 968,
+       "url": "https://www.youtube.com/watch?v=Xpr8D6LeAtw&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM2",
+       "type": "video",
+       "p": "LLM",
+       "n": 2,
+       "title": "Lecture 2: Large Language Models (LLM) Basics",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 2022,
+       "fullSec": 2022,
+       "studySec": 1415,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2022,
+       "url": "https://www.youtube.com/watch?v=3dWzNZXA8DY&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "short": "Sun 20 Dec",
+   "weekday": "Sunday",
+   "target": "NN 14–19, LLM 3–8",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "12:30 PM",
+     "end": "1:15 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM3",
+       "type": "video",
+       "p": "LLM",
+       "n": 3,
+       "title": "Lecture 3: Pretraining LLMs vs Finetuning LLMs",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1692,
+       "fullSec": 1692,
+       "studySec": 1184,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1692,
+       "url": "https://www.youtube.com/watch?v=-bsa3fCNGg4&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM4",
+       "type": "video",
+       "p": "LLM",
+       "n": 4,
+       "title": "Lecture 4: What are transformers?",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 2440,
+       "fullSec": 2440,
+       "studySec": 1708,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2440,
+       "url": "https://www.youtube.com/watch?v=NLn4eetGmf8&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "1:25 PM",
+     "end": "2:10 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM5",
+       "type": "video",
+       "p": "LLM",
+       "n": 5,
+       "title": "Lecture 5: How does GPT-3 really work?",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 2885,
+       "fullSec": 2885,
+       "studySec": 2019,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2885,
+       "url": "https://www.youtube.com/watch?v=xbaYCf2FHSY&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM6",
+       "type": "video",
+       "p": "LLM",
+       "n": 6,
+       "title": "Lecture 6: Stages of building an LLM from Scratch",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 1215,
+       "fullSec": 1215,
+       "studySec": 850,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1215,
+       "url": "https://www.youtube.com/watch?v=z9fgKz1Drlc&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "2:20 PM",
+     "end": "3:05 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM7",
+       "type": "video",
+       "p": "LLM",
+       "n": 7,
+       "title": "Lecture 7: Code an LLM Tokenizer from Scratch in Python",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 4184,
+       "fullSec": 4184,
+       "studySec": 2929,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 4184,
+       "url": "https://www.youtube.com/watch?v=rsy5Ragmso8&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "3:15 PM",
+     "end": "4:00 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM8",
+       "type": "video",
+       "p": "LLM",
+       "n": 8,
+       "title": "Lecture 8: The GPT Tokenizer: Byte Pair Encoding",
+       "kind": "Revision",
+       "speed": "1.5x",
+       "rawSec": 3215,
+       "fullSec": 3215,
+       "studySec": 2250,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 3215,
+       "url": "https://www.youtube.com/watch?v=fKd8s29e-l4&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "4:10 PM",
+     "end": "4:55 PM",
+     "label": "Afternoon",
+     "gapAfter": true,
+     "items": [
+      {
+       "id": "NN14",
+       "type": "video",
+       "p": "NN",
+       "n": 14,
+       "title": "Lecture 14 - Role of matrices in backpropagation",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2368,
+       "fullSec": 2368,
+       "studySec": 2605,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2368,
+       "url": "https://www.youtube.com/watch?v=cuveqaYX1bw&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "8:15 PM",
+     "end": "9:00 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN15",
+       "type": "video",
+       "p": "NN",
+       "n": 15,
+       "title": "Lecture 15 - Finding derivatives of inputs in backpropagation and why we need them",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1708,
+       "fullSec": 1708,
+       "studySec": 1879,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1708,
+       "url": "https://www.youtube.com/watch?v=sjbs-usnjIY&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "9:10 PM",
+     "end": "9:55 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN16",
+       "type": "video",
+       "p": "NN",
+       "n": 16,
+       "title": "Lecture 16 - Coding Backpropagation building blocks in Python",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1379,
+       "fullSec": 1379,
+       "studySec": 1517,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1379,
+       "url": "https://www.youtube.com/watch?v=UOgFWMLrWcA&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN17",
+       "type": "video",
+       "p": "NN",
+       "n": 17,
+       "title": "Lecture 17 - Backpropagation on the ReLU activation class",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 765,
+       "fullSec": 765,
+       "studySec": 842,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 765,
+       "url": "https://www.youtube.com/watch?v=PmqHkytaRSU&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "start": "10:05 PM",
+     "end": "10:50 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN18",
+       "type": "video",
+       "p": "NN",
+       "n": 18,
+       "title": "Lecrure 18 - Implementing backpropagation on the cross entropy loss function",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1591,
+       "fullSec": 1591,
+       "studySec": 1750,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1591,
+       "url": "https://www.youtube.com/watch?v=QXAmRT3mvFk&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "start": "11:00 PM",
+     "end": "11:45 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN19",
+       "type": "video",
+       "p": "NN",
+       "n": 19,
+       "title": "Lecture 19 - Combined backpropagation on softmax activation and cross entropy loss",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1688,
+       "fullSec": 1688,
+       "studySec": 1857,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1688,
+       "url": "https://www.youtube.com/watch?v=LcnJXM-XcTE&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "short": "Mon 21 Dec",
+   "weekday": "Monday",
+   "target": "NN 20–28",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "12:30 PM",
+     "end": "1:15 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN20",
+       "type": "video",
+       "p": "NN",
+       "n": 20,
+       "title": "Lecture 20 - Build the entire backpropagation pipeline for neural networks | No PyTorch, Tensorflow",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1330,
+       "fullSec": 1330,
+       "studySec": 1463,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1330,
+       "url": "https://www.youtube.com/watch?v=ea7njAlmKcY&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN21",
+       "type": "video",
+       "p": "NN",
+       "n": 21,
+       "title": "Lecture 21 - Coding the entire neural network forward backward pass in Python",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1174,
+       "fullSec": 1174,
+       "studySec": 1291,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1174,
+       "url": "https://www.youtube.com/watch?v=sPlBSyJeDqA&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "1:25 PM",
+     "end": "2:10 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN22",
+       "type": "video",
+       "p": "NN",
+       "n": 22,
+       "title": "Lecture 22 - Coding Optimizers in Neural Networks: Gradient Descent",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1863,
+       "fullSec": 1863,
+       "studySec": 2049,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1863,
+       "url": "https://www.youtube.com/watch?v=N9rKiaiStAI&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "2:20 PM",
+     "end": "3:05 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN23",
+       "type": "video",
+       "p": "NN",
+       "n": 23,
+       "title": "Lecture 23 - Learning Rate Decay in Neural Network Optimization",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1228,
+       "fullSec": 1228,
+       "studySec": 1351,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1228,
+       "url": "https://www.youtube.com/watch?v=JgswWWIsAXU&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN24",
+       "type": "video",
+       "p": "NN",
+       "n": 24,
+       "title": "Lecture 24 - Momentum in training neural networks",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1614,
+       "fullSec": 1614,
+       "studySec": 1775,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1614,
+       "url": "https://www.youtube.com/watch?v=hYZc1Z8jRiw&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "3:15 PM",
+     "end": "4:00 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN25",
+       "type": "video",
+       "p": "NN",
+       "n": 25,
+       "title": "Lecture 25 -Coding the ADAGRAD optimizer for Neural Network training",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2324,
+       "fullSec": 2324,
+       "studySec": 2556,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2324,
+       "url": "https://www.youtube.com/watch?v=xqtHOPHp7hA&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "4:10 PM",
+     "end": "4:55 PM",
+     "label": "Afternoon",
+     "gapAfter": true,
+     "items": [
+      {
+       "id": "NN26",
+       "type": "video",
+       "p": "NN",
+       "n": 26,
+       "title": "Lecture 26 - Coding the RMSProp Optimizer with Neural Network training",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1920,
+       "fullSec": 1920,
+       "studySec": 2112,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1920,
+       "url": "https://www.youtube.com/watch?v=WFbBbWYrcuI&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "8:15 PM",
+     "end": "9:00 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN27",
+       "type": "video",
+       "p": "NN",
+       "n": 27,
+       "title": "Lecture 27 -Coding the ADAM optimizer for neural networks",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2720,
+       "fullSec": 2720,
+       "studySec": 2992,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2720,
+       "url": "https://www.youtube.com/watch?v=7e0nX6WpnDM&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "9:10 PM",
+     "end": "9:55 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN28-p1",
+       "type": "video",
+       "p": "NN",
+       "n": 28,
+       "title": "Neural Networks in 100 minutes: Coded from scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1223,
+       "fullSec": 6113,
+       "studySec": 1345,
+       "part": 1,
+       "parts": 5,
+       "frm": 0,
+       "to": 1223,
+       "url": "https://www.youtube.com/watch?v=CaFMTvAy38Q&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN28-p2",
+       "type": "video",
+       "p": "NN",
+       "n": 28,
+       "title": "Neural Networks in 100 minutes: Coded from scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1223,
+       "fullSec": 6113,
+       "studySec": 1345,
+       "part": 2,
+       "parts": 5,
+       "frm": 1223,
+       "to": 2445,
+       "url": "https://www.youtube.com/watch?v=CaFMTvAy38Q&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu&t=1223s"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "start": "10:05 PM",
+     "end": "10:50 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN28-p3",
+       "type": "video",
+       "p": "NN",
+       "n": 28,
+       "title": "Neural Networks in 100 minutes: Coded from scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1223,
+       "fullSec": 6113,
+       "studySec": 1345,
+       "part": 3,
+       "parts": 5,
+       "frm": 2445,
+       "to": 3668,
+       "url": "https://www.youtube.com/watch?v=CaFMTvAy38Q&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu&t=2445s"
+      },
+      {
+       "id": "NN28-p4",
+       "type": "video",
+       "p": "NN",
+       "n": 28,
+       "title": "Neural Networks in 100 minutes: Coded from scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1223,
+       "fullSec": 6113,
+       "studySec": 1345,
+       "part": 4,
+       "parts": 5,
+       "frm": 3668,
+       "to": 4890,
+       "url": "https://www.youtube.com/watch?v=CaFMTvAy38Q&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu&t=3668s"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "start": "11:00 PM",
+     "end": "11:45 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN28-p5",
+       "type": "video",
+       "p": "NN",
+       "n": 28,
+       "title": "Neural Networks in 100 minutes: Coded from scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1223,
+       "fullSec": 6113,
+       "studySec": 1345,
+       "part": 5,
+       "parts": 5,
+       "frm": 4890,
+       "to": 6113,
+       "url": "https://www.youtube.com/watch?v=CaFMTvAy38Q&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu&t=4890s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "short": "Tue 22 Dec",
+   "weekday": "Tuesday",
+   "target": "NN 29–35, LLM 9–10",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "12:30 PM",
+     "end": "1:15 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN29",
+       "type": "video",
+       "p": "NN",
+       "n": 29,
+       "title": "Lecture 28 -Neural network testing, generalization and overfitting",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1098,
+       "fullSec": 1098,
+       "studySec": 1208,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1098,
+       "url": "https://www.youtube.com/watch?v=Fxi1EsylW7s&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN30",
+       "type": "video",
+       "p": "NN",
+       "n": 30,
+       "title": "Lecture 29 -K-fold cross validation in Neural Networks",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 875,
+       "fullSec": 875,
+       "studySec": 963,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 875,
+       "url": "https://www.youtube.com/watch?v=FZ3-y8yyAKo&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "1:25 PM",
+     "end": "2:10 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN31",
+       "type": "video",
+       "p": "NN",
+       "n": 31,
+       "title": "Lecture 30 - L1/L2 Regularization to avoid neural network overfitting",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2540,
+       "fullSec": 2540,
+       "studySec": 2794,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2540,
+       "url": "https://www.youtube.com/watch?v=tZA5nVMITeM&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "2:20 PM",
+     "end": "3:05 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN32",
+       "type": "video",
+       "p": "NN",
+       "n": 32,
+       "title": "Lecture 31 - Dropout layers in neural networks - Full code",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1935,
+       "fullSec": 1935,
+       "studySec": 2128,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1935,
+       "url": "https://www.youtube.com/watch?v=tkvlspCbLqo&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "3:15 PM",
+     "end": "4:00 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN33-p1",
+       "type": "video",
+       "p": "NN",
+       "n": 33,
+       "title": "Hands on Neural Networks Project: MNIST Fashion Dataset",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1398,
+       "fullSec": 2795,
+       "studySec": 1537,
+       "part": 1,
+       "parts": 2,
+       "frm": 0,
+       "to": 1398,
+       "url": "https://www.youtube.com/watch?v=adEmo0Lqsto&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "NN33-p2",
+       "type": "video",
+       "p": "NN",
+       "n": 33,
+       "title": "Hands on Neural Networks Project: MNIST Fashion Dataset",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1398,
+       "fullSec": 2795,
+       "studySec": 1537,
+       "part": 2,
+       "parts": 2,
+       "frm": 1398,
+       "to": 2795,
+       "url": "https://www.youtube.com/watch?v=adEmo0Lqsto&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu&t=1398s"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "4:10 PM",
+     "end": "4:55 PM",
+     "label": "Afternoon",
+     "gapAfter": true,
+     "items": [
+      {
+       "id": "NN34",
+       "type": "video",
+       "p": "NN",
+       "n": 34,
+       "title": "Hands on Neural Networks Project: California Housing Dataset",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1966,
+       "fullSec": 1966,
+       "studySec": 2163,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1966,
+       "url": "https://www.youtube.com/watch?v=UdvpeR6-IM0&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "8:15 PM",
+     "end": "9:00 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "NN35",
+       "type": "video",
+       "p": "NN",
+       "n": 35,
+       "title": "20 minutes summary: Building, training and testing neural networks from scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1235,
+       "fullSec": 1235,
+       "studySec": 1358,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1235,
+       "url": "https://www.youtube.com/watch?v=QkFUUfLxd4o&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      },
+      {
+       "id": "LLM9-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 9,
+       "title": "Lecture 9: Creating Input-Target data pairs using Python DataLoader",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1115,
+       "fullSec": 3345,
+       "studySec": 1227,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1115,
+       "url": "https://www.youtube.com/watch?v=iQZFH8dr2yI&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "9:10 PM",
+     "end": "9:55 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM9-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 9,
+       "title": "Lecture 9: Creating Input-Target data pairs using Python DataLoader",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1115,
+       "fullSec": 3345,
+       "studySec": 1227,
+       "part": 2,
+       "parts": 3,
+       "frm": 1115,
+       "to": 2230,
+       "url": "https://www.youtube.com/watch?v=iQZFH8dr2yI&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1115s"
+      },
+      {
+       "id": "LLM9-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 9,
+       "title": "Lecture 9: Creating Input-Target data pairs using Python DataLoader",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1115,
+       "fullSec": 3345,
+       "studySec": 1227,
+       "part": 3,
+       "parts": 3,
+       "frm": 2230,
+       "to": 3345,
+       "url": "https://www.youtube.com/watch?v=iQZFH8dr2yI&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2230s"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "start": "10:05 PM",
+     "end": "10:50 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM10-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 10,
+       "title": "Lecture 10: What are token embeddings?",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1217,
+       "fullSec": 3652,
+       "studySec": 1339,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1217,
+       "url": "https://www.youtube.com/watch?v=ghCSGRgVB_o&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM10-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 10,
+       "title": "Lecture 10: What are token embeddings?",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1217,
+       "fullSec": 3652,
+       "studySec": 1339,
+       "part": 2,
+       "parts": 3,
+       "frm": 1217,
+       "to": 2435,
+       "url": "https://www.youtube.com/watch?v=ghCSGRgVB_o&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1217s"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "start": "11:00 PM",
+     "end": "11:45 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM10-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 10,
+       "title": "Lecture 10: What are token embeddings?",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1217,
+       "fullSec": 3652,
+       "studySec": 1339,
+       "part": 3,
+       "parts": 3,
+       "frm": 2435,
+       "to": 3652,
+       "url": "https://www.youtube.com/watch?v=ghCSGRgVB_o&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2435s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "short": "Wed 23 Dec",
+   "weekday": "Wednesday",
+   "target": "LLM 11–15",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "12:30 PM",
+     "end": "1:15 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM11-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 11,
+       "title": "Lecture 11: The importance of Positional Embeddings",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1466,
+       "fullSec": 2932,
+       "studySec": 1613,
+       "part": 1,
+       "parts": 2,
+       "frm": 0,
+       "to": 1466,
+       "url": "https://www.youtube.com/watch?v=ufrPLpKnapU&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM11-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 11,
+       "title": "Lecture 11: The importance of Positional Embeddings",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1466,
+       "fullSec": 2932,
+       "studySec": 1613,
+       "part": 2,
+       "parts": 2,
+       "frm": 1466,
+       "to": 2932,
+       "url": "https://www.youtube.com/watch?v=ufrPLpKnapU&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1466s"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "1:25 PM",
+     "end": "2:10 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM12-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 12,
+       "title": "Lecture 12: The entire Data Preprocessing Pipeline of Large Language Models (LLMs)",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1414,
+       "fullSec": 5655,
+       "studySec": 1555,
+       "part": 1,
+       "parts": 4,
+       "frm": 0,
+       "to": 1414,
+       "url": "https://www.youtube.com/watch?v=mk-6cFebjis&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM12-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 12,
+       "title": "Lecture 12: The entire Data Preprocessing Pipeline of Large Language Models (LLMs)",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1414,
+       "fullSec": 5655,
+       "studySec": 1555,
+       "part": 2,
+       "parts": 4,
+       "frm": 1414,
+       "to": 2828,
+       "url": "https://www.youtube.com/watch?v=mk-6cFebjis&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1414s"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "2:20 PM",
+     "end": "3:05 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM12-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 12,
+       "title": "Lecture 12: The entire Data Preprocessing Pipeline of Large Language Models (LLMs)",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1414,
+       "fullSec": 5655,
+       "studySec": 1555,
+       "part": 3,
+       "parts": 4,
+       "frm": 2828,
+       "to": 4241,
+       "url": "https://www.youtube.com/watch?v=mk-6cFebjis&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2828s"
+      },
+      {
+       "id": "LLM12-p4",
+       "type": "video",
+       "p": "LLM",
+       "n": 12,
+       "title": "Lecture 12: The entire Data Preprocessing Pipeline of Large Language Models (LLMs)",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1414,
+       "fullSec": 5655,
+       "studySec": 1555,
+       "part": 4,
+       "parts": 4,
+       "frm": 4241,
+       "to": 5655,
+       "url": "https://www.youtube.com/watch?v=mk-6cFebjis&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=4241s"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "3:15 PM",
+     "end": "4:00 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM13-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 13,
+       "title": "Lecture 13: Introduction to the Attention Mechanism in Large Language Models (LLMs)",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1028,
+       "fullSec": 3085,
+       "studySec": 1131,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1028,
+       "url": "https://www.youtube.com/watch?v=XN7sevVxyUM&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM13-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 13,
+       "title": "Lecture 13: Introduction to the Attention Mechanism in Large Language Models (LLMs)",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1028,
+       "fullSec": 3085,
+       "studySec": 1131,
+       "part": 2,
+       "parts": 3,
+       "frm": 1028,
+       "to": 2057,
+       "url": "https://www.youtube.com/watch?v=XN7sevVxyUM&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1028s"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "4:10 PM",
+     "end": "4:55 PM",
+     "label": "Afternoon",
+     "gapAfter": true,
+     "items": [
+      {
+       "id": "LLM13-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 13,
+       "title": "Lecture 13: Introduction to the Attention Mechanism in Large Language Models (LLMs)",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1028,
+       "fullSec": 3085,
+       "studySec": 1131,
+       "part": 3,
+       "parts": 3,
+       "frm": 2057,
+       "to": 3085,
+       "url": "https://www.youtube.com/watch?v=XN7sevVxyUM&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2057s"
+      },
+      {
+       "id": "LLM14-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 14,
+       "title": "Lecture 14: Simplified Attention Mechanism  - Coded from scratch in Python | No trainable weights",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1190,
+       "fullSec": 4762,
+       "studySec": 1310,
+       "part": 1,
+       "parts": 4,
+       "frm": 0,
+       "to": 1190,
+       "url": "https://www.youtube.com/watch?v=eSRhpYLerw4&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "8:15 PM",
+     "end": "9:00 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM14-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 14,
+       "title": "Lecture 14: Simplified Attention Mechanism  - Coded from scratch in Python | No trainable weights",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1190,
+       "fullSec": 4762,
+       "studySec": 1310,
+       "part": 2,
+       "parts": 4,
+       "frm": 1190,
+       "to": 2381,
+       "url": "https://www.youtube.com/watch?v=eSRhpYLerw4&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1190s"
+      },
+      {
+       "id": "LLM14-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 14,
+       "title": "Lecture 14: Simplified Attention Mechanism  - Coded from scratch in Python | No trainable weights",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1190,
+       "fullSec": 4762,
+       "studySec": 1310,
+       "part": 3,
+       "parts": 4,
+       "frm": 2381,
+       "to": 3572,
+       "url": "https://www.youtube.com/watch?v=eSRhpYLerw4&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2381s"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "9:10 PM",
+     "end": "9:55 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM14-p4",
+       "type": "video",
+       "p": "LLM",
+       "n": 14,
+       "title": "Lecture 14: Simplified Attention Mechanism  - Coded from scratch in Python | No trainable weights",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1190,
+       "fullSec": 4762,
+       "studySec": 1310,
+       "part": 4,
+       "parts": 4,
+       "frm": 3572,
+       "to": 4762,
+       "url": "https://www.youtube.com/watch?v=eSRhpYLerw4&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=3572s"
+      },
+      {
+       "id": "LLM15-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 15,
+       "title": "Lecture 15: Coding the self attention mechanism with key, query and value matrices",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1187,
+       "fullSec": 4748,
+       "studySec": 1306,
+       "part": 1,
+       "parts": 4,
+       "frm": 0,
+       "to": 1187,
+       "url": "https://www.youtube.com/watch?v=UjdRN80c6p8&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "start": "10:05 PM",
+     "end": "10:50 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM15-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 15,
+       "title": "Lecture 15: Coding the self attention mechanism with key, query and value matrices",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1187,
+       "fullSec": 4748,
+       "studySec": 1306,
+       "part": 2,
+       "parts": 4,
+       "frm": 1187,
+       "to": 2374,
+       "url": "https://www.youtube.com/watch?v=UjdRN80c6p8&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1187s"
+      },
+      {
+       "id": "LLM15-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 15,
+       "title": "Lecture 15: Coding the self attention mechanism with key, query and value matrices",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1187,
+       "fullSec": 4748,
+       "studySec": 1306,
+       "part": 3,
+       "parts": 4,
+       "frm": 2374,
+       "to": 3561,
+       "url": "https://www.youtube.com/watch?v=UjdRN80c6p8&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2374s"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "start": "11:00 PM",
+     "end": "11:45 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM15-p4",
+       "type": "video",
+       "p": "LLM",
+       "n": 15,
+       "title": "Lecture 15: Coding the self attention mechanism with key, query and value matrices",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1187,
+       "fullSec": 4748,
+       "studySec": 1306,
+       "part": 4,
+       "parts": 4,
+       "frm": 3561,
+       "to": 4748,
+       "url": "https://www.youtube.com/watch?v=UjdRN80c6p8&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=3561s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "short": "Thu 24 Dec",
+   "weekday": "Thursday",
+   "target": "LLM 16–22",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "12:30 PM",
+     "end": "1:15 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM16-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 16,
+       "title": "Lecture 16: Causal Self Attention Mechanism  | Coded from scratch in Python",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1118,
+       "fullSec": 3355,
+       "studySec": 1230,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1118,
+       "url": "https://www.youtube.com/watch?v=h94TQOK7NRA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM16-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 16,
+       "title": "Lecture 16: Causal Self Attention Mechanism  | Coded from scratch in Python",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1118,
+       "fullSec": 3355,
+       "studySec": 1230,
+       "part": 2,
+       "parts": 3,
+       "frm": 1118,
+       "to": 2237,
+       "url": "https://www.youtube.com/watch?v=h94TQOK7NRA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1118s"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "1:25 PM",
+     "end": "2:10 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM16-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 16,
+       "title": "Lecture 16: Causal Self Attention Mechanism  | Coded from scratch in Python",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1118,
+       "fullSec": 3355,
+       "studySec": 1230,
+       "part": 3,
+       "parts": 3,
+       "frm": 2237,
+       "to": 3355,
+       "url": "https://www.youtube.com/watch?v=h94TQOK7NRA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2237s"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "2:20 PM",
+     "end": "3:05 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM17",
+       "type": "video",
+       "p": "LLM",
+       "n": 17,
+       "title": "Lecture 17: Multi Head Attention Part 1 - Basics and Python code",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1939,
+       "fullSec": 1939,
+       "studySec": 2133,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1939,
+       "url": "https://www.youtube.com/watch?v=cPaBCoNdCtE&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "3:15 PM",
+     "end": "4:00 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM18-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 18,
+       "title": "Lecture 18: Multi Head Attention Part 2 - Entire mathematics explained",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1224,
+       "fullSec": 3673,
+       "studySec": 1347,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1224,
+       "url": "https://www.youtube.com/watch?v=K5u9eEaoxFg&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM18-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 18,
+       "title": "Lecture 18: Multi Head Attention Part 2 - Entire mathematics explained",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1224,
+       "fullSec": 3673,
+       "studySec": 1347,
+       "part": 2,
+       "parts": 3,
+       "frm": 1224,
+       "to": 2449,
+       "url": "https://www.youtube.com/watch?v=K5u9eEaoxFg&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1224s"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "4:10 PM",
+     "end": "4:55 PM",
+     "label": "Afternoon",
+     "gapAfter": true,
+     "items": [
+      {
+       "id": "LLM18-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 18,
+       "title": "Lecture 18: Multi Head Attention Part 2 - Entire mathematics explained",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1224,
+       "fullSec": 3673,
+       "studySec": 1347,
+       "part": 3,
+       "parts": 3,
+       "frm": 2449,
+       "to": 3673,
+       "url": "https://www.youtube.com/watch?v=K5u9eEaoxFg&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2449s"
+      },
+      {
+       "id": "LLM19-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 19,
+       "title": "Lecture 19: Birds Eye View of the LLM Architecture",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1466,
+       "fullSec": 2931,
+       "studySec": 1612,
+       "part": 1,
+       "parts": 2,
+       "frm": 0,
+       "to": 1466,
+       "url": "https://www.youtube.com/watch?v=4i23dYoXp-A&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "8:15 PM",
+     "end": "9:00 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM19-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 19,
+       "title": "Lecture 19: Birds Eye View of the LLM Architecture",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1466,
+       "fullSec": 2931,
+       "studySec": 1612,
+       "part": 2,
+       "parts": 2,
+       "frm": 1466,
+       "to": 2931,
+       "url": "https://www.youtube.com/watch?v=4i23dYoXp-A&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1466s"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "9:10 PM",
+     "end": "9:55 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM20",
+       "type": "video",
+       "p": "LLM",
+       "n": 20,
+       "title": "Lecture 20: Layer Normalization in the LLM Architecture",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2337,
+       "fullSec": 2337,
+       "studySec": 2571,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2337,
+       "url": "https://www.youtube.com/watch?v=G3W-LT79LSI&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "start": "10:05 PM",
+     "end": "10:50 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM21",
+       "type": "video",
+       "p": "LLM",
+       "n": 21,
+       "title": "GELU Activation Function in the LLM Architecture",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1677,
+       "fullSec": 1677,
+       "studySec": 1845,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1677,
+       "url": "https://www.youtube.com/watch?v=d_PiwZe8UF4&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "start": "11:00 PM",
+     "end": "11:45 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM22",
+       "type": "video",
+       "p": "LLM",
+       "n": 22,
+       "title": "Shortcut connections in the LLM Architecture",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1966,
+       "fullSec": 1966,
+       "studySec": 2163,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1966,
+       "url": "https://www.youtube.com/watch?v=2r0QahNdwMw&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "short": "Fri 25 Dec",
+   "weekday": "Friday",
+   "target": "LLM 23–29",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "12:30 PM",
+     "end": "1:15 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM23",
+       "type": "video",
+       "p": "LLM",
+       "n": 23,
+       "title": "Coding the entire LLM Transformer Block",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2706,
+       "fullSec": 2706,
+       "studySec": 2977,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2706,
+       "url": "https://www.youtube.com/watch?v=dvH6lFGhFrs&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "1:25 PM",
+     "end": "2:10 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM24-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 24,
+       "title": "Coding the 124 million parameter GPT-2 model",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1231,
+       "fullSec": 3693,
+       "studySec": 1354,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1231,
+       "url": "https://www.youtube.com/watch?v=G3-JgHckzjw&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM24-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 24,
+       "title": "Coding the 124 million parameter GPT-2 model",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1231,
+       "fullSec": 3693,
+       "studySec": 1354,
+       "part": 2,
+       "parts": 3,
+       "frm": 1231,
+       "to": 2462,
+       "url": "https://www.youtube.com/watch?v=G3-JgHckzjw&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1231s"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "2:20 PM",
+     "end": "3:05 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM24-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 24,
+       "title": "Coding the 124 million parameter GPT-2 model",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1231,
+       "fullSec": 3693,
+       "studySec": 1354,
+       "part": 3,
+       "parts": 3,
+       "frm": 2462,
+       "to": 3693,
+       "url": "https://www.youtube.com/watch?v=G3-JgHckzjw&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2462s"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "3:15 PM",
+     "end": "4:00 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM25",
+       "type": "video",
+       "p": "LLM",
+       "n": 25,
+       "title": "Coding GPT-2 to predict the next token",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2459,
+       "fullSec": 2459,
+       "studySec": 2705,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2459,
+       "url": "https://www.youtube.com/watch?v=F1Sm7z2R96w&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "4:10 PM",
+     "end": "4:55 PM",
+     "label": "Afternoon",
+     "gapAfter": true,
+     "items": [
+      {
+       "id": "LLM26-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 26,
+       "title": "Measuring the LLM loss function",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1125,
+       "fullSec": 3374,
+       "studySec": 1237,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1125,
+       "url": "https://www.youtube.com/watch?v=7TKCrt--bWI&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM26-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 26,
+       "title": "Measuring the LLM loss function",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1125,
+       "fullSec": 3374,
+       "studySec": 1237,
+       "part": 2,
+       "parts": 3,
+       "frm": 1125,
+       "to": 2249,
+       "url": "https://www.youtube.com/watch?v=7TKCrt--bWI&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1125s"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "8:15 PM",
+     "end": "9:00 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM26-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 26,
+       "title": "Measuring the LLM loss function",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1125,
+       "fullSec": 3374,
+       "studySec": 1237,
+       "part": 3,
+       "parts": 3,
+       "frm": 2249,
+       "to": 3374,
+       "url": "https://www.youtube.com/watch?v=7TKCrt--bWI&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2249s"
+      },
+      {
+       "id": "LLM27-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 27,
+       "title": "Evaluating LLM performance on real dataset | Hands on project | Book data",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1172,
+       "fullSec": 3516,
+       "studySec": 1289,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1172,
+       "url": "https://www.youtube.com/watch?v=zuj_NJNouAA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "9:10 PM",
+     "end": "9:55 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM27-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 27,
+       "title": "Evaluating LLM performance on real dataset | Hands on project | Book data",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1172,
+       "fullSec": 3516,
+       "studySec": 1289,
+       "part": 2,
+       "parts": 3,
+       "frm": 1172,
+       "to": 2344,
+       "url": "https://www.youtube.com/watch?v=zuj_NJNouAA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1172s"
+      },
+      {
+       "id": "LLM27-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 27,
+       "title": "Evaluating LLM performance on real dataset | Hands on project | Book data",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1172,
+       "fullSec": 3516,
+       "studySec": 1289,
+       "part": 3,
+       "parts": 3,
+       "frm": 2344,
+       "to": 3516,
+       "url": "https://www.youtube.com/watch?v=zuj_NJNouAA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2344s"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "start": "10:05 PM",
+     "end": "10:50 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM28",
+       "type": "video",
+       "p": "LLM",
+       "n": 28,
+       "title": "Coding the entire LLM Pre-training Loop",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2601,
+       "fullSec": 2601,
+       "studySec": 2861,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2601,
+       "url": "https://www.youtube.com/watch?v=Zxf-34voZss&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "start": "11:00 PM",
+     "end": "11:45 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM29",
+       "type": "video",
+       "p": "LLM",
+       "n": 29,
+       "title": "Temperature Scaling in Large Language Models (LLMs)",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1592,
+       "fullSec": 1592,
+       "studySec": 1751,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1592,
+       "url": "https://www.youtube.com/watch?v=oG1FPVnY0pI&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "short": "Sat 26 Dec",
+   "weekday": "Saturday",
+   "target": "LLM 30–38",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "12:30 PM",
+     "end": "1:15 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM30",
+       "type": "video",
+       "p": "LLM",
+       "n": 30,
+       "title": "Top-k sampling in Large Language Models",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1414,
+       "fullSec": 1414,
+       "studySec": 1555,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1414,
+       "url": "https://www.youtube.com/watch?v=EhU32O7DkA4&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM31",
+       "type": "video",
+       "p": "LLM",
+       "n": 31,
+       "title": "Saving and loading LLM model weights using PyTorch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 746,
+       "fullSec": 746,
+       "studySec": 821,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 746,
+       "url": "https://www.youtube.com/watch?v=Bc-9sf0VihQ&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "1:25 PM",
+     "end": "2:10 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM32-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 32,
+       "title": "Loading pre-trained weights from OpenAI GPT-2",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1510,
+       "fullSec": 3021,
+       "studySec": 1662,
+       "part": 1,
+       "parts": 2,
+       "frm": 0,
+       "to": 1510,
+       "url": "https://www.youtube.com/watch?v=yXrGeDNuymY&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "2:20 PM",
+     "end": "3:05 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM32-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 32,
+       "title": "Loading pre-trained weights from OpenAI GPT-2",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1510,
+       "fullSec": 3021,
+       "studySec": 1662,
+       "part": 2,
+       "parts": 2,
+       "frm": 1510,
+       "to": 3021,
+       "url": "https://www.youtube.com/watch?v=yXrGeDNuymY&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1510s"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "3:15 PM",
+     "end": "4:00 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM33",
+       "type": "video",
+       "p": "LLM",
+       "n": 33,
+       "title": "Introduction to LLM Finetuning | Python Coding with hands-on-example",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1644,
+       "fullSec": 1644,
+       "studySec": 1808,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1644,
+       "url": "https://www.youtube.com/watch?v=yZpy_hsC1bE&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "4:10 PM",
+     "end": "4:55 PM",
+     "label": "Afternoon",
+     "gapAfter": true,
+     "items": [
+      {
+       "id": "LLM34",
+       "type": "video",
+       "p": "LLM",
+       "n": 34,
+       "title": "Dataloaders in LLM Classification Finetuning | Python Coding | Hands on LLM project",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1863,
+       "fullSec": 1863,
+       "studySec": 2049,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1863,
+       "url": "https://www.youtube.com/watch?v=f6zqClXOh7Y&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "8:15 PM",
+     "end": "9:00 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM35",
+       "type": "video",
+       "p": "LLM",
+       "n": 35,
+       "title": "Coding the model architecture for LLM classification fine-tuning",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 2084,
+       "fullSec": 2084,
+       "studySec": 2292,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 2084,
+       "url": "https://www.youtube.com/watch?v=izyxvl-2JlM&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "9:10 PM",
+     "end": "9:55 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM36-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 36,
+       "title": "Coding a fine-tuned LLM spam classification model | From Scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1490,
+       "fullSec": 2979,
+       "studySec": 1638,
+       "part": 1,
+       "parts": 2,
+       "frm": 0,
+       "to": 1490,
+       "url": "https://www.youtube.com/watch?v=0PpxZ3kNPWo&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM36-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 36,
+       "title": "Coding a fine-tuned LLM spam classification model | From Scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1490,
+       "fullSec": 2979,
+       "studySec": 1638,
+       "part": 2,
+       "parts": 2,
+       "frm": 1490,
+       "to": 2979,
+       "url": "https://www.youtube.com/watch?v=0PpxZ3kNPWo&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1490s"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "start": "10:05 PM",
+     "end": "10:50 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM37",
+       "type": "video",
+       "p": "LLM",
+       "n": 37,
+       "title": "Introduction to LLM Instruction Fine-tuning | Loading Dataset | Alpaca Prompt format",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1532,
+       "fullSec": 1532,
+       "studySec": 1685,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1532,
+       "url": "https://www.youtube.com/watch?v=1bLhvqZzdaQ&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM38-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 38,
+       "title": "Data Batching in LLM instruction fine-tuning | Hands on project | Live Python coding",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1041,
+       "fullSec": 3122,
+       "studySec": 1145,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1041,
+       "url": "https://www.youtube.com/watch?v=bkUkcyL_Xxc&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "start": "11:00 PM",
+     "end": "11:45 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM38-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 38,
+       "title": "Data Batching in LLM instruction fine-tuning | Hands on project | Live Python coding",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1041,
+       "fullSec": 3122,
+       "studySec": 1145,
+       "part": 2,
+       "parts": 3,
+       "frm": 1041,
+       "to": 2081,
+       "url": "https://www.youtube.com/watch?v=bkUkcyL_Xxc&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1041s"
+      },
+      {
+       "id": "LLM38-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 38,
+       "title": "Data Batching in LLM instruction fine-tuning | Hands on project | Live Python coding",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1041,
+       "fullSec": 3122,
+       "studySec": 1145,
+       "part": 3,
+       "parts": 3,
+       "frm": 2081,
+       "to": 3122,
+       "url": "https://www.youtube.com/watch?v=bkUkcyL_Xxc&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2081s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "short": "Sun 27 Dec",
+   "weekday": "Sunday",
+   "target": "LLM 39–42 + final revision",
+   "blocks": [
+    {
+     "n": 1,
+     "start": "12:30 PM",
+     "end": "1:15 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM39",
+       "type": "video",
+       "p": "LLM",
+       "n": 39,
+       "title": "Dataloaders in Instruction Fine-tuning",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1465,
+       "fullSec": 1465,
+       "studySec": 1612,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1465,
+       "url": "https://www.youtube.com/watch?v=egFqsJQ9kuY&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM40",
+       "type": "video",
+       "p": "LLM",
+       "n": 40,
+       "title": "Instruction fine-tuning: Loading pre-trained LLM weights",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1169,
+       "fullSec": 1169,
+       "studySec": 1286,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1169,
+       "url": "https://www.youtube.com/watch?v=__OiQznq4ao&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "start": "1:25 PM",
+     "end": "2:10 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM41",
+       "type": "video",
+       "p": "LLM",
+       "n": 41,
+       "title": "LLM fine-tuning training loop | Coded from scratch",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1427,
+       "fullSec": 1427,
+       "studySec": 1570,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1427,
+       "url": "https://www.youtube.com/watch?v=r7unILsP0Es&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      },
+      {
+       "id": "LLM42-p1",
+       "type": "video",
+       "p": "LLM",
+       "n": 42,
+       "title": "Evaluating fine-tuned LLM using Ollama",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1059,
+       "fullSec": 3178,
+       "studySec": 1165,
+       "part": 1,
+       "parts": 3,
+       "frm": 0,
+       "to": 1059,
+       "url": "https://www.youtube.com/watch?v=7m2jV7BOFkA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "start": "2:20 PM",
+     "end": "3:05 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "LLM42-p2",
+       "type": "video",
+       "p": "LLM",
+       "n": 42,
+       "title": "Evaluating fine-tuned LLM using Ollama",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1059,
+       "fullSec": 3178,
+       "studySec": 1165,
+       "part": 2,
+       "parts": 3,
+       "frm": 1059,
+       "to": 2119,
+       "url": "https://www.youtube.com/watch?v=7m2jV7BOFkA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=1059s"
+      },
+      {
+       "id": "LLM42-p3",
+       "type": "video",
+       "p": "LLM",
+       "n": 42,
+       "title": "Evaluating fine-tuned LLM using Ollama",
+       "kind": "New",
+       "speed": "1.25x",
+       "rawSec": 1059,
+       "fullSec": 3178,
+       "studySec": 1165,
+       "part": 3,
+       "parts": 3,
+       "frm": 2119,
+       "to": 3178,
+       "url": "https://www.youtube.com/watch?v=7m2jV7BOFkA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu&t=2119s"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "start": "3:15 PM",
+     "end": "4:00 PM",
+     "label": "Afternoon",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "rev-3",
+       "type": "review",
+       "title": "Buffer / catch-up",
+       "detail": "Jo block slip hua ho, woh yahan pakdo. Sab on track hai to LLM 43 summary dekh lo ya aaram.",
+       "studyMin": 45
+      },
+      {
+       "id": "rev-3-LLM43",
+       "type": "video",
+       "p": "LLM",
+       "n": 43,
+       "title": "Build LLMs from scratch 20 minutes summary",
+       "kind": "Final Review",
+       "speed": "1.25x",
+       "rawSec": 1158,
+       "fullSec": 1158,
+       "studySec": 926,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1158,
+       "url": "https://www.youtube.com/watch?v=_xH-jXNFRjA&list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "start": "4:10 PM",
+     "end": "4:55 PM",
+     "label": "Afternoon",
+     "gapAfter": true,
+     "items": [
+      {
+       "id": "rev-4",
+       "type": "review",
+       "title": "Final Review: NN",
+       "detail": "NN 35 (20 min summary) 1.25x pe dekho, phir bina dekhe likho: neuron → layer → forward pass → loss → backprop. NN 12, 13, 20 ke notes se check karo.",
+       "studyMin": 45
+      },
+      {
+       "id": "rev-4-NN35",
+       "type": "video",
+       "p": "NN",
+       "n": 35,
+       "title": "20 minutes summary: Building, training and testing neural networks from scratch",
+       "kind": "Final Review",
+       "speed": "1.25x",
+       "rawSec": 1235,
+       "fullSec": 1235,
+       "studySec": 988,
+       "part": 1,
+       "parts": 1,
+       "frm": 0,
+       "to": 1235,
+       "url": "https://www.youtube.com/watch?v=QkFUUfLxd4o&list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "start": "8:15 PM",
+     "end": "9:00 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "rev-5",
+       "type": "review",
+       "title": "Final Review: NN optimizers",
+       "detail": "SGD, momentum, AdaGrad, RMSProp, Adam ka 1-line farak likho. Dropout, L1/L2 kab use hota hai?",
+       "studyMin": 45
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "start": "9:10 PM",
+     "end": "9:55 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "rev-6",
+       "type": "review",
+       "title": "Final Review: tokens + embeddings",
+       "detail": "Tokenizer, BPE, input-target pairs, token + positional embeddings. Flow diagram banao.",
+       "studyMin": 45
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "start": "10:05 PM",
+     "end": "10:50 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "rev-7",
+       "type": "review",
+       "title": "Final Review: attention + GPT",
+       "detail": "Simplified → self → causal → multi-head attention. Q, K, V ka role. LayerNorm, GELU, shortcut, transformer block, 124M GPT-2 ka block diagram.",
+       "studyMin": 45
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "start": "11:00 PM",
+     "end": "11:45 PM",
+     "label": "Night",
+     "gapAfter": false,
+     "items": [
+      {
+       "id": "rev-8",
+       "type": "review",
+       "title": "Final Review: poora flow + wrap-up",
+       "detail": "Pretraining, generation, finetuning yaad karo. NN aur LLM ka poora pipeline ek-ek page pe likho. Notes ek jagah rakho. Kal office, aaj time pe sona.",
+       "studyMin": 45
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "playlists": {
+  "NN": {
+   "name": "Neural Networks from Scratch",
+   "list": "PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu",
+   "total": 35,
+   "watched": 13,
+   "url": "https://youtube.com/playlist?list=PLPTV0NXA_ZSj6tNyn_UadmUeU3Q3oR-hu"
+  },
+  "LLM": {
+   "name": "LLMs from Scratch",
+   "list": "PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu",
+   "total": 43,
+   "watched": 8,
+   "url": "https://youtube.com/playlist?list=PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
+  }
+ }
+}
