@@ -8,7 +8,7 @@ var $$ = function (s, r) { return Array.prototype.slice.call((r || document).que
 
 /* ---------------- state ---------------- */
 var state = load();
-function defaults() { return { v: 1, ticks: {}, notes: {}, tracked: {}, custom: {}, mute: false, openNotes: {} }; }
+function defaults() { return { v: 1, ticks: {}, notes: {}, tracked: {}, custom: {}, mute: false, openNotes: {}, watch: {} }; }
 function load() {
   var s = defaults();
   try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && typeof raw === 'object') { for (var k in s) if (raw[k] !== undefined) s[k] = raw[k]; } } catch (e) {}
@@ -27,6 +27,19 @@ function uid() { return 'c' + Date.now().toString(36) + Math.random().toString(3
 function safeUrl(u) { u = String(u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; try { var p = new URL(u); if (p.protocol === 'http:' || p.protocol === 'https:') return p.href; } catch (e) {} return ''; }
 var toastT = null;
 function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600); }
+function ytId(u) { var m = /(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/.exec(String(u || '')); return m ? m[1] : ''; }
+function thumbUrl(id) { return 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; }
+var THUMB_ERR = "this.onerror=null;this.parentNode.classList.add('noimg')";
+var RING_C = 163.36;
+function ringSVG(cls, pct, label) {
+  var off = RING_C * (1 - Math.max(0, Math.min(100, pct)) / 100);
+  return '<div class="ring-wrap ' + cls + '"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="rg-bg" cx="32" cy="32" r="26"/><circle class="rg-fg" cx="32" cy="32" r="26" stroke-dasharray="' + RING_C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/></svg><div class="rg-label">' + label + '</div></div>';
+}
+var ART_NN = '<svg class="art" viewBox="0 0 220 140" aria-hidden="true"><g stroke="rgba(255,255,255,.35)" stroke-width="1.4"><path d="M30 30L95 22M30 30L95 70M30 70L95 22M30 70L95 70M30 70L95 118M30 110L95 70M30 110L95 118M95 22L160 45M95 22L160 95M95 70L160 45M95 70L160 95M95 118L160 45M95 118L160 95M160 45L205 70M160 95L205 70"/></g><g fill="#fff"><circle cx="30" cy="30" r="7" opacity=".9"/><circle cx="30" cy="70" r="7" opacity=".9"/><circle cx="30" cy="110" r="7" opacity=".9"/><circle cx="95" cy="22" r="8" opacity=".95"/><circle cx="95" cy="70" r="8" opacity=".95"/><circle cx="95" cy="118" r="8" opacity=".95"/><circle cx="160" cy="45" r="8"/><circle cx="160" cy="95" r="8"/><circle cx="205" cy="70" r="9"/></g></svg>';
+var ART_LLM = '<svg class="art" viewBox="0 0 220 140" aria-hidden="true"><g fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.45)"><rect x="14" y="22" width="46" height="24" rx="7"/><rect x="70" y="22" width="38" height="24" rx="7"/><rect x="118" y="22" width="54" height="24" rx="7"/><rect x="14" y="58" width="60" height="24" rx="7"/><rect x="84" y="58" width="40" height="24" rx="7"/><rect x="134" y="58" width="34" height="24" rx="7"/><rect x="178" y="58" width="30" height="24" rx="7"/></g><g fill="#fff" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle" opacity=".9"><text x="37" y="38">token</text><text x="89" y="38">embed</text><text x="145" y="38">attend</text><text x="44" y="74">GPT</text><text x="104" y="74">Q-K</text><text x="151" y="74">V</text></g><g stroke="rgba(255,255,255,.5)" stroke-width="1.5" fill="none"><path d="M20 112 C 60 88, 90 132, 130 106 S 190 90, 210 112"/></g><circle cx="210" cy="112" r="5" fill="#fff"/></svg>';
+var ART_REVIEW = '<svg class="art sm" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".95"><path d="M22 22h44M22 40h44M22 58h30"/><path d="M76 30l8 8 16-18"/><path d="M76 58l8 8 16-18" opacity=".6"/></g></svg>';
+var ART_NOTE = '<svg class="art sm" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".95"><path d="M34 12h40l14 14v42H34z"/><path d="M74 12v14h14"/><path d="M44 40h34M44 52h26"/></g></svg>';
+var ART_LINK = '<svg class="art sm" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".95"><path d="M52 30l-8 0a12 12 0 0 0 0 24l8 0"/><path d="M68 30l8 0a12 12 0 0 1 0 24l-8 0"/><path d="M48 42h24"/></g></svg>';
 function todayISO() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
 /* index of tickable items: plan items + custom videos */
@@ -59,32 +72,56 @@ function isDone(id) { return !!state.ticks[id]; }
 var track = $('#track');
 var cur = 0;
 
+function thumbHTML(o) {
+  var tag = o.play ? 'button' : 'div';
+  var attrs = o.play ? ' type="button" data-play="' + esc(o.play) + '" aria-label="Player mein dekho"' : '';
+  var h = '<' + tag + ' class="thumb ' + (o.artCls || '') + (o.img ? '' : ' art-thumb') + '"' + attrs + '>';
+  if (o.img) h += '<img src="' + esc(o.img) + '" alt="" loading="lazy" decoding="async" onerror="' + THUMB_ERR + '">';
+  if (o.art) h += '<div class="thumb-art">' + o.art + '</div>';
+  h += '<span class="thumb-grad"></span>';
+  if (o.badge) h += '<span class="thumb-badge ' + (o.badgeCls || '') + '">' + esc(o.badge) + '</span>';
+  if (o.dur) h += '<span class="thumb-dur">' + esc(o.dur) + '</span>';
+  if (o.play) h += '<span class="thumb-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
+  if (o.play) h += '<span class="thumb-resume" data-resume="' + esc(o.play) + '" hidden></span>';
+  h += '<span class="thumb-done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  if (o.play) h += '<span class="watch-track"><span class="watch-fill" data-watchfill="' + esc(o.play) + '"></span></span><span class="watch-pct" data-watchpct="' + esc(o.play) + '" hidden></span>';
+  h += '</' + tag + '>';
+  return h;
+}
+function noteBlock(id, note, open, ph) {
+  return '<button class="note-toggle" type="button" data-notetoggle="' + esc(id) + '">' + (open ? '▾' : '▸') + ' 📝 Notes</button>' +
+    '<div class="note-area" data-notearea="' + esc(id) + '"' + (open ? '' : ' hidden') + '><textarea data-note="' + esc(id) + '" placeholder="' + ph + '">' + esc(note) + '</textarea><div class="note-saved">Auto-save ✓</div></div>';
+}
 function itemHTML(it) {
   var done = isDone(it.id);
   var note = state.notes[it.id] || '';
   var open = !!state.openNotes[it.id];
-  var h = '<div class="item' + (done ? ' checked' : '') + '" data-id="' + esc(it.id) + '" id="it-' + esc(it.id) + '">';
-  h += '<div class="item-main"><input type="checkbox" class="tick" data-tick="' + esc(it.id) + '"' + (done ? ' checked' : '') + ' aria-label="Tick karo">';
+  var h = '<div class="item vcard' + (done ? ' checked' : '') + (it.type === 'review' ? ' review-item' : '') + '" data-id="' + esc(it.id) + '" id="it-' + esc(it.id) + '">';
+  if (it.type === 'review') {
+    h += thumbHTML({ art: ART_REVIEW, artCls: 'art-review', badge: '📝 Review', badgeCls: 'b-review' });
+  } else {
+    var vid = ytId(it.url);
+    h += thumbHTML({ play: it.id, img: vid ? thumbUrl(vid) : '', badge: it.p + ' #' + it.n, badgeCls: 'b-' + it.p, dur: ms(it.parts > 1 ? it.rawSec : it.fullSec), art: it.p === 'NN' ? ART_NN : ART_LLM, artCls: 'art-' + it.p.toLowerCase() });
+  }
+  h += '<div class="item-main"><label class="tick-wrap"><input type="checkbox" class="tick" data-tick="' + esc(it.id) + '"' + (done ? ' checked' : '') + ' aria-label="Tick karo"></label>';
   h += '<div class="item-body">';
   if (it.type === 'review') {
     h += '<div class="item-top"><span class="badge part">📝 Review task</span><span class="badge note-has" data-notebadge' + (note ? '' : ' hidden') + '>📝 note</span></div>';
     h += '<div class="note-card-title">' + esc(it.title) + '</div><div class="review-detail">' + esc(it.detail) + '</div>';
   } else {
     h += '<div class="item-top"><span class="vn ' + esc(it.p) + '">' + esc(it.p) + ' #' + it.n + '</span>';
-    if (it.parts > 1) h += '<span class="badge part">Part ' + it.part + '/' + it.parts + ' (' + ms(it.frm) + '–' + ms(it.to) + ')</span>';
-    h += '<span class="badge ' + esc(it.kind) + '">' + esc(it.kind) + '</span><span class="badge">▶ ' + esc(it.speed) + '</span>';
-    h += '<span class="badge note-has" data-notebadge' + (note ? '' : ' hidden') + '>📝 note</span></div>';
-    h += '<a class="item-title" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>';
+    if (it.parts > 1) h += '<span class="badge part">Part ' + it.part + '/' + it.parts + ' · ' + ms(it.frm) + '–' + ms(it.to) + '</span>';
+    h += '<span class="badge ' + esc(it.kind) + '">' + esc(it.kind) + '</span><span class="badge speed">▶ ' + esc(it.speed) + '</span>';
+    h += '<span class="badge note-has" data-notebadge' + (note ? '' : ' hidden') + '>📝</span></div>';
+    h += '<button class="item-title as-btn" type="button" data-play="' + esc(it.id) + '">' + esc(it.title) + '</button>';
     var meta = [];
-    if (it.parts > 1) meta.push(ms(it.rawSec) + ' is part ka video · poora ' + ms(it.fullSec));
-    else meta.push(ms(it.fullSec) + ' video');
-    meta.push('~' + Math.round(it.studySec / 60) + ' min study');
-    h += '<div class="item-meta">' + meta.join(' · ') + '</div>';
-    h += '<a class="yt-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">▶ YouTube pe kholo' + (it.parts > 1 && it.frm > 0 ? ' (' + ms(it.frm) + ' se)' : '') + ' ↗</a>';
+    if (it.parts > 1) meta.push('🎬 ' + ms(it.rawSec) + ' part · poora ' + ms(it.fullSec));
+    else meta.push('🎬 ' + ms(it.fullSec));
+    meta.push('⏱ ~' + Math.round(it.studySec / 60) + 'm study');
+    h += '<div class="item-meta"><span>' + meta.join('</span><span>') + '</span><button class="yt-link play-inline" type="button" data-play="' + esc(it.id) + '">▶ Play</button><a class="yt-link ext" href="' + esc(it.url) + '" target="_blank" rel="noopener">YouTube ↗</a></div>';
   }
   h += timerHTML(it.id);
-  h += '<button class="note-toggle" type="button" data-notetoggle="' + esc(it.id) + '">' + (open ? '▾' : '▸') + ' Notes</button>';
-  h += '<div class="note-area" data-notearea="' + esc(it.id) + '"' + (open ? '' : ' hidden') + '><textarea data-note="' + esc(it.id) + '" placeholder="Is video ke baare mein 1-2 line note likh...">' + esc(note) + '</textarea><div class="note-saved">Auto-save hota hai ✓</div></div>';
+  h += noteBlock(it.id, note, open, 'Is video ke baare mein 1-2 line note...');
   h += '</div></div></div>';
   return h;
 }
@@ -93,42 +130,57 @@ function studySecOf(id) { return ITEMS[id] ? ITEMS[id].studySec : 30 * 60; }
 
 function timerHTML(id) {
   return '<div class="timer" data-timer="' + esc(id) + '">' +
-    '<div class="timer-row">' +
-    '<button class="t-btn play" type="button" data-tplay="' + esc(id) + '">▶ Start</button>' +
-    '<button class="t-btn" type="button" data-treset="' + esc(id) + '" title="Reset">↺</button>' +
-    '<button class="t-btn" type="button" data-tplus="' + esc(id) + '">+5m</button>' +
-    '<span class="t-time"><span data-tleft></span><small>left</small></span>' +
+    '<div class="tring">' +
+      '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="rg-bg" cx="32" cy="32" r="26"/><circle class="rg-fg" data-tring cx="32" cy="32" r="26" stroke-dasharray="' + RING_C.toFixed(2) + '" stroke-dashoffset="0"/></svg>' +
+      '<div class="tring-label"><span data-tleft></span><small>left</small></div>' +
     '</div>' +
-    '<div class="t-bar"><div class="t-fill" data-tfill></div></div>' +
-    '<div class="t-elapsed" data-telapsed></div>' +
+    '<div class="timer-side">' +
+      '<div class="timer-row">' +
+      '<button class="t-btn play" type="button" data-tplay="' + esc(id) + '">▶ Start</button>' +
+      '<button class="t-btn" type="button" data-treset="' + esc(id) + '" title="Reset" aria-label="Reset">↺</button>' +
+      '<button class="t-btn" type="button" data-tplus="' + esc(id) + '">+5m</button>' +
+      '</div>' +
+      '<div class="t-bar"><div class="t-fill" data-tfill></div></div>' +
+      '<div class="t-elapsed" data-telapsed></div>' +
+    '</div>' +
     '</div>';
 }
 
 function customHTML(c) {
-  var h = '<div class="citem" data-cid="' + esc(c.id) + '">';
+  var h;
+  var actions = '<span class="c-actions"><button class="btn small" type="button" data-cedit="' + esc(c.id) + '" aria-label="Edit">✏️</button><button class="btn small danger" type="button" data-cdel="' + esc(c.id) + '" aria-label="Delete">🗑</button></span>';
   if (c.type === 'video') {
     var done = isDone(c.id), note = state.notes[c.id] || '', open = !!state.openNotes[c.id];
-    h = '<div class="citem item' + (done ? ' checked' : '') + '" data-id="' + esc(c.id) + '" id="it-' + esc(c.id) + '" data-cid="' + esc(c.id) + '">';
-    h += '<div class="item-main"><input type="checkbox" class="tick" data-tick="' + esc(c.id) + '"' + (done ? ' checked' : '') + ' aria-label="Tick karo"><div class="item-body">';
-    h += '<div class="item-top"><span class="vn custom">🎬 Mera video</span><span class="badge note-has" data-notebadge' + (note ? '' : ' hidden') + '>📝 note</span><span class="c-actions"><button class="btn small" type="button" data-cedit="' + esc(c.id) + '">✏️</button><button class="btn small danger" type="button" data-cdel="' + esc(c.id) + '">🗑</button></span></div>';
-    if (c.url) h += '<a class="item-title" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.title) + '</a><div><a class="yt-link" href="' + esc(c.url) + '" target="_blank" rel="noopener">🔗 Link kholo ↗</a></div>';
+    var vid = ytId(c.url);
+    h = '<div class="citem item vcard' + (done ? ' checked' : '') + '" data-id="' + esc(c.id) + '" id="it-' + esc(c.id) + '" data-cid="' + esc(c.id) + '">';
+    if (vid) h += thumbHTML({ play: c.id, img: thumbUrl(vid), badge: '🎬 Mera', badgeCls: 'b-custom', dur: '~' + (c.minutes || 30) + 'm', art: ART_LLM, artCls: 'art-custom' });
+    else if (c.url) h += '<a class="thumb art-thumb art-custom" href="' + esc(c.url) + '" target="_blank" rel="noopener"><div class="thumb-art">' + ART_LINK + '</div><span class="thumb-grad"></span><span class="thumb-badge b-custom">🔗 Link</span></a>';
+    else h += thumbHTML({ art: ART_LINK, artCls: 'art-custom', badge: '🎬 Mera', badgeCls: 'b-custom' });
+    h += '<div class="item-main"><label class="tick-wrap"><input type="checkbox" class="tick" data-tick="' + esc(c.id) + '"' + (done ? ' checked' : '') + ' aria-label="Tick karo"></label><div class="item-body">';
+    h += '<div class="item-top"><span class="vn custom">🎬 Mera video</span><span class="badge note-has" data-notebadge' + (note ? '' : ' hidden') + '>📝</span>' + actions + '</div>';
+    if (vid) h += '<button class="item-title as-btn" type="button" data-play="' + esc(c.id) + '">' + esc(c.title) + '</button><div class="item-meta"><button class="yt-link play-inline" type="button" data-play="' + esc(c.id) + '">▶ Play</button><a class="yt-link ext" href="' + esc(c.url) + '" target="_blank" rel="noopener">YouTube ↗</a></div>';
+    else if (c.url) h += '<a class="item-title" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.title) + '</a><div class="item-meta"><a class="yt-link ext" href="' + esc(c.url) + '" target="_blank" rel="noopener">🔗 Link kholo ↗</a></div>';
     else h += '<div class="item-title">' + esc(c.title) + '</div>';
-    h += '<div class="item-meta">~' + (c.minutes || 30) + ' min study</div>';
+    h += '<div class="item-meta"><span>⏱ ~' + (c.minutes || 30) + 'm study</span></div>';
     h += timerHTML(c.id);
-    h += '<button class="note-toggle" type="button" data-notetoggle="' + esc(c.id) + '">' + (open ? '▾' : '▸') + ' Notes</button>';
-    h += '<div class="note-area" data-notearea="' + esc(c.id) + '"' + (open ? '' : ' hidden') + '><textarea data-note="' + esc(c.id) + '" placeholder="Note likh...">' + esc(note) + '</textarea></div>';
+    h += noteBlock(c.id, note, open, 'Note likh...');
     h += '</div></div></div>';
     return h;
   }
-  h += '<div class="item-top"><span class="vn custom">' + (c.type === 'note' ? '📝 Mera note' : (c.dataUrl ? '🖼 Image' : '📎 File / Link')) + '</span><span class="c-actions"><button class="btn small" type="button" data-cedit="' + esc(c.id) + '">✏️ Edit</button><button class="btn small danger" type="button" data-cdel="' + esc(c.id) + '">🗑</button></span></div>';
+  h = '<div class="citem visual-c' + (c.type === 'note' ? ' is-note' : ' is-file') + '" data-cid="' + esc(c.id) + '">';
+  var fy = c.type === 'file' && !c.dataUrl ? ytId(c.url) : '';
+  if (c.type === 'file' && c.dataUrl) h += '<a class="thumb img-thumb" href="' + esc(c.dataUrl) + '" target="_blank" rel="noopener"><img src="' + esc(c.dataUrl) + '" alt="' + esc(c.title || 'attachment') + '"><span class="thumb-badge b-custom">🖼 Image</span></a>';
+  else if (fy) h += '<a class="thumb" href="' + esc(c.url) + '" target="_blank" rel="noopener"><img src="' + thumbUrl(fy) + '" alt="" loading="lazy" onerror="' + THUMB_ERR + '"><span class="thumb-grad"></span><span class="thumb-badge b-custom">▶ YouTube</span></a>';
+  else if (c.type === 'note') h += '<div class="thumb art-thumb art-note"><div class="thumb-art">' + ART_NOTE + '</div><span class="thumb-grad"></span><span class="thumb-badge b-custom">📝 Note</span></div>';
+  else h += '<div class="thumb art-thumb art-link"><div class="thumb-art">' + ART_LINK + '</div><span class="thumb-grad"></span><span class="thumb-badge b-custom">📎 Link</span></div>';
+  h += '<div class="c-body"><div class="item-top"><span class="vn custom">' + (c.type === 'note' ? '📝 Mera note' : (c.dataUrl ? '🖼 Image' : '📎 File / Link')) + '</span>' + actions + '</div>';
   if (c.title) h += '<div class="note-card-title">' + esc(c.title) + '</div>';
   if (c.type === 'note') h += '<div class="note-text">' + esc(c.text) + '</div>';
   if (c.type === 'file') {
-    if (c.dataUrl) h += '<a href="' + esc(c.dataUrl) + '" target="_blank" rel="noopener"><img class="attach-img" src="' + esc(c.dataUrl) + '" alt="' + esc(c.title || 'attachment') + '"></a>';
-    if (c.url) h += '<div><a class="yt-link" href="' + esc(c.url) + '" target="_blank" rel="noopener">🔗 ' + esc(c.url) + ' ↗</a></div>';
+    if (c.url) h += '<div><a class="yt-link ext" href="' + esc(c.url) + '" target="_blank" rel="noopener">🔗 ' + esc(c.url) + ' ↗</a></div>';
     if (c.fileName) h += '<div class="c-meta">' + esc(c.fileName) + '</div>';
   }
-  h += '</div>';
+  h += '</div></div>';
   return h;
 }
 
@@ -148,26 +200,52 @@ function dayFocusSec(di) {
   return s;
 }
 
+function dayTheme(di) {
+  var nn = 0, llm = 0;
+  DAYS[di].blocks.forEach(function (b) { b.items.forEach(function (it) { if (it.p === 'NN') nn++; if (it.p === 'LLM') llm++; }); });
+  if (di === 8) return 'final';
+  if (nn && llm) return 'mix';
+  return llm ? 'llm' : 'nn';
+}
+function rhythmHTML(di) {
+  var segs = di === 0
+    ? [['study', 'Shaam', 6 * 60, 15], ['free', '🌙', 15, 0]]
+    : [['study', '☀️ Dopahar', 12 * 60 + 30, 4 * 60 + 55 - (12 * 60 + 30)], ['buf', '🥪', 0, 35], ['gym', '🏋️ Gym', 0, 120], ['food', '🍽', 0, 45], ['study night', '🌙 Raat', 0, 11 * 60 + 45 - (8 * 60 + 15)]];
+  if (di === 0) segs = [['study', '🌆 6:00 PM – 12:15 AM · 7 blocks', 1, 1]];
+  var total = segs.reduce(function (a, x) { return a + x[3]; }, 0);
+  return '<div class="rhythm" aria-label="Din ka rhythm">' + segs.map(function (x) {
+    return '<div class="rseg ' + x[0] + '" style="flex:' + (x[3] / total).toFixed(3) + '"><span>' + x[1] + '</span></div>';
+  }).join('') + '</div>';
+}
 function dayHTML(d, di) {
   var s = dayStats(di), pr = dayProgress(di);
+  var theme = dayTheme(di);
+  var art = theme === 'nn' ? ART_NN : (theme === 'llm' ? ART_LLM : (theme === 'final' ? ART_REVIEW : ART_NN));
   var h = '<section class="day" data-day="' + di + '"><div class="day-card">';
-  h += '<div class="day-head"><div class="day-date">' + esc(d.weekday) + ', ' + esc(d.short.replace(/^\w+\s/, '')) + ' 2026<small>Din ' + (di + 1) + ' / 9' + (d.date === todayISO() ? ' · Aaj' : '') + '</small></div><div class="day-badge' + (pr.pct === 100 ? ' done' : '') + '" data-daybadge>' + (pr.pct === 100 ? '✅ Din complete' : pr.pct + '% done') + '</div></div>';
-  h += '<div class="target"><b>Is din ka target:</b> ' + esc(d.target) + '</div>';
-  h += '<div class="stats"><div class="stat"><div class="k">Videos</div><div class="v">' + s.videos + '</div></div><div class="stat"><div class="k">Video time</div><div class="v">' + hm(s.raw) + '</div></div><div class="stat"><div class="k">Study time</div><div class="v">~' + hm(s.st) + '</div></div></div>';
-  h += '<div class="day-prog"><div class="day-prog-row"><span>Aaj ka progress</span><span data-dayprogtext>' + pr.done + ' / ' + pr.total + ' done</span></div><div class="bar"><div class="bar-fill" data-dayfill style="width:' + pr.pct + '%"></div></div><div class="day-focus" data-dayfocus>⏱ Aaj focus kiya: ' + Math.round(dayFocusSec(di) / 60) + ' min</div></div>';
+  h += '<div class="hero hero-' + theme + '"><div class="hero-art">' + art + '</div><div class="hero-glow"></div>';
+  h += '<div class="hero-main"><div class="hero-kicker">Din ' + (di + 1) + ' / 9' + (d.date === todayISO() ? ' · <span class="aaj">Aaj</span>' : '') + '</div>';
+  h += '<div class="day-date">' + esc(d.weekday) + '<small>' + esc(d.short.replace(/^\w+\s/, '')) + ' 2026</small></div>';
+  h += '<div class="target"><span class="tg-k">🎯 Target</span> <b>' + esc(d.target) + '</b></div>';
+  h += '<div class="pills"><span class="pill">🎬 ' + s.videos + ' videos</span><span class="pill">📼 ' + hm(s.raw) + '</span><span class="pill">⏱ ~' + hm(s.st) + ' study</span><span class="pill focus" data-dayfocus>🔥 ' + Math.round(dayFocusSec(di) / 60) + 'm focus</span></div></div>';
+  h += '<div class="hero-ring" data-dayring>' + ringSVG('day-ring' + (pr.pct === 100 ? ' done' : ''), pr.pct, '<b data-daybadge>' + pr.pct + '%</b><small data-dayprogtext>' + pr.done + '/' + pr.total + '</small>') + '</div>';
+  h += rhythmHTML(di);
+  h += '<div class="bar daybar" hidden><div class="bar-fill" data-dayfill style="width:' + pr.pct + '%"></div></div>';
+  h += '</div>';
   d.blocks.forEach(function (b, bi) {
     var allDone = b.items.length && b.items.every(function (it) { return isDone(it.id); });
-    h += '<div class="block' + (allDone ? ' done' : '') + '" data-block="' + bi + '"><div class="block-head"><span class="block-n">Block ' + b.n + '</span><span class="block-time">' + esc(b.start) + ' – ' + esc(b.end) + '</span><span class="block-meta">' + esc(b.label) + '</span>';
+    h += '<div class="block' + (allDone ? ' done' : '') + '" data-block="' + bi + '"><div class="block-head"><span class="block-n">' + (allDone ? '✅' : '◻') + ' Block ' + b.n + '</span><span class="block-time">' + esc(b.start) + ' – ' + esc(b.end) + '</span><span class="block-meta">' + (b.label === 'Night' ? '🌙' : b.label === 'Afternoon' ? '☀️' : '🌆') + ' ' + esc(b.label) + '</span>';
     var tag = b.items.filter(function (it) { return it.type === 'review'; })[0];
     if (tag) h += '<span class="block-tag">' + esc(tag.title) + '</span>';
-    h += '</div>';
+    var bst = b.items.reduce(function (a, it) { return a + (it.type === 'review' ? it.studyMin * 60 : it.studySec); }, 0);
+    if (bst) h += '<span class="block-load">~' + Math.round(bst / 60) + 'm</span>';
+    h += '</div><div class="block-items">';
     b.items.forEach(function (it) { h += itemHTML(it); });
-    h += '</div>';
-    if (b.gapAfter) h += '<div class="gap">🥪 Buffer / snack 4:55 – 5:30 PM · 🏋️ Gym 5:30 – 7:30 PM · 🍽 Dinner 7:30 – 8:15 PM · phir night blocks</div>';
+    h += '</div></div>';
+    if (b.gapAfter) h += '<div class="gap"><span>🥪 Buffer<br><small>4:55–5:30</small></span><span>🏋️ Gym<br><small>5:30–7:30</small></span><span>🍽 Dinner<br><small>7:30–8:15</small></span><span>🌙 Night<br><small>8:15 →</small></span></div>';
   });
   var cs = customOf(d.date);
   h += '<div class="custom-section"><div class="custom-head"><h3>📌 Mere notes & attachments</h3><button class="btn add-btn" type="button" data-add="' + di + '">➕ Apna Note / Video Jodo</button></div>';
-  h += '<div class="custom-list">' + (cs.length ? cs.map(customHTML).join('') : '<div class="custom-empty">Abhi kuch nahi joda. Apna video link, note ya screenshot yahan jod sakta hai.</div>') + '</div></div>';
+  h += '<div class="custom-list' + (cs.length ? '' : ' empty') + '">' + (cs.length ? cs.map(customHTML).join('') : '<div class="custom-empty"><div class="ce-art">' + ART_NOTE + '</div><span>Apna video link, note ya screenshot yahan jodo</span></div>') + '</div></div>';
   h += '</div></section>';
   return h;
 }
@@ -179,6 +257,7 @@ function renderAll() {
   updateAll();
   setDay(cur, true);
   refreshTimers();
+  refreshWatch();
 }
 function renderStrip() {
   var t = todayISO();
@@ -211,13 +290,14 @@ function updateAll() {
   DAYS.forEach(function (d, i) {
     var sec = track.querySelector('.day[data-day="' + i + '"]'); if (!sec) return;
     var pr = dayProgress(i);
-    var b = sec.querySelector('[data-daybadge]'); b.textContent = pr.pct === 100 ? '✅ Din complete' : pr.pct + '% done'; b.classList.toggle('done', pr.pct === 100);
+    var b = sec.querySelector('[data-daybadge]'); b.textContent = pr.pct === 100 ? '✓' : pr.pct + '%';
+    var rg = sec.querySelector('[data-dayring] .ring-wrap'); if (rg) { rg.classList.toggle('done', pr.pct === 100); var fg = rg.querySelector('.rg-fg'); if (fg) fg.style.strokeDashoffset = (RING_C * (1 - pr.pct / 100)).toFixed(2); }
     sec.querySelector('[data-dayprogtext]').textContent = pr.done + ' / ' + pr.total + ' done';
     sec.querySelector('[data-dayfill]').style.width = pr.pct + '%';
-    sec.querySelector('[data-dayfocus]').textContent = '⏱ Aaj focus kiya: ' + Math.round(dayFocusSec(i) / 60) + ' min';
+    sec.querySelector('[data-dayfocus]').textContent = '🔥 ' + Math.round(dayFocusSec(i) / 60) + 'm focus';
     d.blocks.forEach(function (bl, bi) {
       var el = sec.querySelector('.block[data-block="' + bi + '"]');
-      if (el) el.classList.toggle('done', bl.items.length > 0 && bl.items.every(function (it) { return isDone(it.id); }));
+      if (el) { var bd = bl.items.length > 0 && bl.items.every(function (it) { return isDone(it.id); }); el.classList.toggle('done', bd); var bn = el.querySelector('.block-n'); if (bn) bn.textContent = (bd ? '✅' : '◻') + ' Block ' + bl.n; }
     });
   });
   $$('#strip .chip').forEach(function (c, i) {
@@ -335,9 +415,14 @@ function refreshTimers() {
     el.classList.toggle('finished', t.finished);
     el.querySelector('[data-tleft]').textContent = mmss(left);
     var pct = t.total ? Math.min(100, (1 - left / t.total) * 100) : 0;
+    var rem = t.total ? left / t.total : 1;
+    var zone = t.finished || rem <= 0.2 ? 'hot' : rem <= 0.5 ? 'warn' : 'ok';
+    el.classList.remove('z-ok', 'z-warn', 'z-hot'); el.classList.add('z-' + zone);
     el.querySelector('[data-tfill]').style.width = pct + '%';
+    var ring = el.querySelector('[data-tring]');
+    if (ring) ring.style.strokeDashoffset = (RING_C * (1 - rem)).toFixed(2);
     var tracked = state.tracked[id] || 0;
-    el.querySelector('[data-telapsed]').innerHTML = (t.finished ? '<span class="t-fin">⏰ Time khatam! Video tick kar do ya +5m lo.</span> · ' : '') + 'Is session: ' + mmss(elp) + ' · Kul tracked: ' + Math.round(tracked / 60) + ' min · Target ~' + Math.round(studySecOf(id) / 60) + ' min';
+    el.querySelector('[data-telapsed]').innerHTML = (t.finished ? '<span class="t-fin">⏰ Time khatam!</span> ' : '') + '<span>⏳ ' + mmss(elp) + '</span><span>📊 ' + Math.round(tracked / 60) + 'm</span><span>🎯 ~' + Math.round(studySecOf(id) / 60) + 'm</span>';
   });
   updateMini();
 }
@@ -378,20 +463,33 @@ function chime() {
 }
 
 /* sticky mini timer */
+function thumbFor(id) {
+  var img = document.querySelector('[data-id="' + cssq(id) + '"] .thumb img');
+  if (img && !img.parentNode.classList.contains('noimg')) return img.getAttribute('src');
+  return '';
+}
 var mini = $('#miniTimer');
 function updateMini() {
   if (!activeId || !T[activeId]) { mini.hidden = true; return; }
   var id = activeId, t = T[id];
   if (!t.running && t.elapsed <= 0 && !t.finished) { mini.hidden = true; return; }
-  var el = document.querySelector('.day.active [data-timer="' + cssq(id) + '"]');
-  var visible = false;
-  if (el) { var r = el.getBoundingClientRect(); visible = r.bottom > 60 && r.top < window.innerHeight - 40; }
-  mini.hidden = visible;
+  mini.hidden = false;
   var it = ITEMS[id] || {};
   $('#miniTitle').textContent = (t.finished ? '⏰ ' : (t.running ? '▶ ' : '⏸ ')) + (it.p ? it.p + ' #' + it.n + ' · ' : '') + (it.title || id);
   $('#miniLeft').textContent = mmss(tLeft(id)) + ' left';
   $('#miniElapsed').textContent = '· ' + mmss(tElapsed(id)) + ' hua';
-  $('#miniFill').style.width = (t.total ? Math.min(100, (1 - tLeft(id) / t.total) * 100) : 0) + '%';
+  var mpct = t.total ? Math.min(100, (1 - tLeft(id) / t.total) * 100) : 0;
+  $('#miniFill').style.width = mpct + '%';
+  var mrem = t.total ? tLeft(id) / t.total : 1;
+  var mzone = t.finished || mrem <= 0.2 ? 'hot' : mrem <= 0.5 ? 'warn' : 'ok';
+  mini.classList.remove('z-ok', 'z-warn', 'z-hot'); mini.classList.add('z-' + mzone);
+  var mr = $('#miniRingFg'); if (mr) mr.style.strokeDashoffset = (RING_C * (1 - mrem)).toFixed(2);
+  var mt = $('#miniThumb');
+  if (mt) {
+    var src = thumbFor(id);
+    if (src) { if (mt.getAttribute('src') !== src) mt.setAttribute('src', src); mt.hidden = false; $('#miniArt').hidden = true; }
+    else { mt.hidden = true; $('#miniArt').hidden = false; }
+  }
   $('#miniToggle').textContent = t.running ? '⏸' : '▶';
 }
 window.addEventListener('scroll', updateMini, { passive: true });
@@ -422,6 +520,7 @@ track.addEventListener('input', function (e) {
 });
 track.addEventListener('click', function (e) {
   var b;
+  if ((b = e.target.closest('[data-play]'))) { openPlayer(b.dataset.play); return; }
   if ((b = e.target.closest('[data-tplay]'))) { var id = b.dataset.tplay; if (T[id] && T[id].running) tPause(id); else tStart(id); return; }
   if ((b = e.target.closest('[data-treset]'))) { tReset(b.dataset.treset); return; }
   if ((b = e.target.closest('[data-tplus]'))) { tPlus(b.dataset.tplus); return; }
@@ -465,7 +564,17 @@ function openAdd(di, existing) {
   }
   $('#addTitle').textContent = (existing ? '✏️ Edit · ' : '➕ Apna Note / Video Jodo · ') + DAYS[di].short;
   $('#addModal').hidden = false;
+  updateYtPreview();
 }
+function updateYtPreview() {
+  var pv = $('#ytPreview'); if (!pv) return;
+  var f = $('#addForm');
+  var v = addTab === 'video' ? ytId(f.vurl.value) : '';
+  pv.hidden = !v;
+  pv.innerHTML = v ? '<img src="' + thumbUrl(v) + '" alt=""><span>YouTube thumbnail mil gaya ✓</span>' : '';
+}
+$('#addForm').addEventListener('input', function (e) { if (e.target.name === 'vurl') updateYtPreview(); });
+$('#addTabs').addEventListener('click', function () { setTimeout(updateYtPreview, 0); });
 $('#addForm').furl && 0;
 $('[name=ffile]').addEventListener('change', function (e) {
   var file = e.target.files && e.target.files[0]; if (!file) return;
@@ -514,41 +623,67 @@ $('#addForm').addEventListener('submit', function (e) {
 });
 
 /* ---------------- report + backup ---------------- */
+function donut(pct, label, sub, cls) {
+  return '<div class="donut-card ' + cls + '">' + ringSVG('donut', pct, '<b>' + pct + '%</b>') + '<div class="donut-label">' + label + '</div><div class="donut-sub">' + sub + '</div></div>';
+}
 function renderReport() {
   var all = Object.keys(ITEMS), done = all.filter(isDone).length, pct = all.length ? Math.round(done * 100 / all.length) : 0;
   var blocksTotal = 0, blocksDone = 0;
   DAYS.forEach(function (d) { d.blocks.forEach(function (b) { if (b.items.length) { blocksTotal++; if (b.items.every(function (it) { return isDone(it.id); })) blocksDone++; } }); });
-  var h = '<div class="rep-hero"><div class="ring" style="--p:' + pct + '"><span>' + pct + '%</span></div><div class="rep-sub">' + done + ' / ' + all.length + ' items done · ' + blocksDone + ' / ' + blocksTotal + ' blocks complete</div></div>';
-  h += '<div class="rep-grid">';
+  var stats = {};
   ['NN', 'LLM'].forEach(function (p) {
-    var pl = DATA.playlists[p], g = videoGroups(p);
+    var g = videoGroups(p);
     var rev = g.filter(function (v) { return v.kind === 'Revision'; }), nw = g.filter(function (v) { return v.kind === 'New'; });
     var rd = rev.filter(function (v) { return v.parts.every(isDone); }).length, nd = nw.filter(function (v) { return v.parts.every(isDone); }).length;
-    var comp = rd + nd, pc = Math.round(comp * 100 / g.length);
-    h += '<div class="rep-box"><h4>' + (p === 'NN' ? '🧠 ' : '🤖 ') + '<a href="' + esc(pl.url) + '" target="_blank" rel="noopener">' + esc(pl.name) + '</a></h4>';
-    h += '<div class="rep-line"><span class="muted">Pehle dekh chuke</span><b>' + pl.watched + ' / ' + pl.total + '</b></div>';
-    h += '<div class="rep-line"><span class="muted">Revision done (1.5x)</span><b>' + rd + ' / ' + rev.length + '</b></div>';
-    h += '<div class="rep-line"><span class="muted">Naye videos done (1.25x)</span><b>' + nd + ' / ' + nw.length + '</b></div>';
-    h += '<div class="rep-line"><span class="muted">Plan ke videos done</span><b>' + comp + ' / ' + g.length + '</b></div>';
-    h += '<div class="mini-bar2"><i style="width:' + pc + '%"></i></div></div>';
+    stats[p] = { g: g, rev: rev, nw: nw, rd: rd, nd: nd, comp: rd + nd, pc: g.length ? Math.round((rd + nd) * 100 / g.length) : 0 };
+  });
+  var h = '<div class="donuts">';
+  h += donut(pct, '🏁 Overall', done + '/' + all.length + ' items · ' + blocksDone + '/' + blocksTotal + ' blocks', 'd-all');
+  h += donut(stats.NN.pc, '🧠 Neural Nets', stats.NN.comp + '/' + stats.NN.g.length + ' videos', 'd-nn');
+  h += donut(stats.LLM.pc, '🤖 LLMs', stats.LLM.comp + '/' + stats.LLM.g.length + ' videos', 'd-llm');
+  h += '</div>';
+  h += '<div class="rep-grid">';
+  ['NN', 'LLM'].forEach(function (p) {
+    var pl = DATA.playlists[p], st = stats[p];
+    h += '<div class="rep-box ' + (p === 'NN' ? 'nn' : 'llm') + '"><h4>' + (p === 'NN' ? '🧠 ' : '🤖 ') + '<a href="' + esc(pl.url) + '" target="_blank" rel="noopener">' + esc(pl.name) + ' ↗</a></h4>';
+    h += '<div class="rep-line"><span class="muted">Pehle dekhe</span><b>' + pl.watched + '/' + pl.total + '</b></div>';
+    h += '<div class="rep-line"><span class="muted">🔁 Revision (1.5x)</span><b>' + st.rd + '/' + st.rev.length + '</b></div>';
+    h += '<div class="mini-bar2"><i style="width:' + (st.rev.length ? st.rd * 100 / st.rev.length : 0) + '%"></i></div>';
+    h += '<div class="rep-line"><span class="muted">✨ Naye (1.25x)</span><b>' + st.nd + '/' + st.nw.length + '</b></div>';
+    h += '<div class="mini-bar2 new"><i style="width:' + (st.nw.length ? st.nd * 100 / st.nw.length : 0) + '%"></i></div></div>';
   });
   var tot = 0; Object.keys(state.tracked).forEach(function (k) { tot += state.tracked[k] || 0; });
   var notesCount = Object.keys(state.notes).filter(function (k) { return (state.notes[k] || '').trim(); }).length;
   var customCount = 0; Object.keys(state.custom).forEach(function (k) { customCount += (state.custom[k] || []).length; });
-  h += '<div class="rep-box"><h4>⏱ Focus time (timers se)</h4><div class="rep-line"><span class="muted">Kul tracked</span><b>' + Math.floor(tot / 3600) + 'h ' + Math.round((tot % 3600) / 60) + 'm</b></div><div class="rep-line"><span class="muted">Matlab</span><b>' + Math.round(tot / 60) + ' min</b></div></div>';
-  h += '<div class="rep-box"><h4>📝 Notes & attachments</h4><div class="rep-line"><span class="muted">Video notes</span><b>' + notesCount + '</b></div><div class="rep-line"><span class="muted">Apne jode items</span><b>' + customCount + '</b></div></div>';
+  var watchCount = Object.keys(state.watch || {}).length;
+  h += '<div class="rep-box"><h4>⏱ Focus time</h4><div class="big-num">' + Math.floor(tot / 3600) + 'h ' + String(Math.round((tot % 3600) / 60)).padStart(2, '0') + 'm</div><div class="rep-line"><span class="muted">timers se tracked</span><b>' + Math.round(tot / 60) + ' min</b></div></div>';
+  h += '<div class="rep-box"><h4>📝 Notes & extras</h4><div class="rep-line"><span class="muted">Video notes</span><b>' + notesCount + '</b></div><div class="rep-line"><span class="muted">Apne jode items</span><b>' + customCount + '</b></div><div class="rep-line"><span class="muted">▶ Watch progress</span><b>' + watchCount + ' videos</b></div></div>';
   h += '</div>';
-  h += '<div class="rep-days"><h4>📅 Din-wise progress</h4>';
+  // milestones
+  var reviewIds = [];
+  DAYS.forEach(function (d) { d.blocks.forEach(function (b) { b.items.forEach(function (it) { if (it.type === 'review' || it.review) reviewIds.push(it.id); }); }); });
+  var ms_ = [
+    ['🔁', 'NN Revision Done', stats.NN.rev.length > 0 && stats.NN.rd === stats.NN.rev.length],
+    ['🧠', 'NN Complete', stats.NN.comp === stats.NN.g.length],
+    ['🔁', 'LLM Revision Done', stats.LLM.rev.length > 0 && stats.LLM.rd === stats.LLM.rev.length],
+    ['🤖', 'LLM Complete', stats.LLM.comp === stats.LLM.g.length],
+    ['👹', 'Final Boss Done', reviewIds.length > 0 && reviewIds.every(isDone)]
+  ];
+  h += '<div class="milestones"><h4>🏆 Milestones</h4><div class="ms-row">' + ms_.map(function (m) {
+    return '<div class="ms' + (m[2] ? ' got' : '') + '"><div class="ms-ico">' + (m[2] ? m[0] : '🔒') + '</div><div class="ms-name">' + m[1] + '</div></div>';
+  }).join('') + '</div></div>';
+  // vertical bar chart
+  h += '<div class="rep-days"><h4>📅 Din-wise progress</h4><div class="chart">';
   DAYS.forEach(function (d, i) {
     var pr = dayProgress(i);
-    h += '<div class="rep-day' + (pr.pct === 100 ? ' complete' : '') + '" data-goto="' + i + '"><span><b>' + esc(d.short) + '</b></span><div class="dbar"><i style="width:' + pr.pct + '%"></i></div><span class="cnt">' + pr.done + '/' + pr.total + (pr.pct === 100 ? ' ✓' : '') + '</span></div>';
+    h += '<button type="button" class="cbar' + (pr.pct === 100 ? ' complete' : '') + (i === cur ? ' cur' : '') + '" data-goto="' + i + '" title="' + esc(d.short) + '"><span class="cbar-pct">' + (pr.pct === 100 ? '✓' : pr.pct + '%') + '</span><span class="cbar-track"><span class="cbar-fill" style="height:' + Math.max(pr.pct, 3) + '%"></span></span><span class="cbar-day">' + esc(d.short.split(' ')[1]) + '<small>' + esc(d.short.split(' ')[0]) + '</small></span></button>';
   });
-  h += '</div>';
-  h += '<div class="backup"><button class="btn primary" type="button" id="btnExport">⬇️ Backup (Export JSON)</button><label class="btn" for="importFile">⬆️ Restore (Import JSON)</label><input type="file" id="importFile" accept="application/json,.json" hidden><button class="btn danger" type="button" id="btnResetAll">🗑 Sab reset</button><div class="hint">Ticks, notes, timers ka tracked time aur attachments isi browser mein save hote hain. Phone ↔ laptop le jaane ke liye backup file export/import karo.</div></div>';
+  h += '</div></div>';
+  h += '<div class="backup"><button class="btn primary" type="button" id="btnExport">⬇️ Backup (Export JSON)</button><label class="btn" for="importFile">⬆️ Restore (Import JSON)</label><input type="file" id="importFile" accept="application/json,.json" hidden><button class="btn danger" type="button" id="btnResetAll">🗑 Sab reset</button><div class="hint">Ticks, notes, watch progress, timer time aur attachments isi browser mein save hote hain. Phone ↔ laptop ke liye backup export/import karo.</div></div>';
   $('#reportBody').innerHTML = h;
 }
 function openReport() { renderReport(); $('#reportModal').hidden = false; }
-function closeModals() { $('#reportModal').hidden = true; $('#addModal').hidden = true; }
+function closeModals() { $('#reportModal').hidden = true; $('#addModal').hidden = true; if (typeof closePlayer === 'function' && playerOpen) closePlayer(); }
 $('#btnReport').addEventListener('click', openReport);
 $('#overallBtn').addEventListener('click', openReport);
 document.addEventListener('click', function (e) {
@@ -588,6 +723,212 @@ $('#btnTheme').addEventListener('click', function () { applyTheme(document.docum
 function applyMute() { $('#btnMute').textContent = state.mute ? '🔕' : '🔔'; }
 applyMute();
 $('#btnMute').addEventListener('click', function () { state.mute = !state.mute; save(); applyMute(); if (!state.mute) chime(); toast(state.mute ? 'Timer awaaz band 🔕' : 'Timer awaaz chalu 🔔'); });
+
+
+/* ---------------- watch progress + in-app YouTube player ---------------- */
+var SRC = {}; // id -> source info
+DAYS.forEach(function (d) { d.blocks.forEach(function (b) { b.items.forEach(function (it) {
+  if (it.type === 'video') SRC[it.id] = { id: it.id, vid: ytId(it.url), url: it.url, title: it.title, p: it.p, n: it.n, start: it.parts > 1 ? it.frm : 0, end: it.parts > 1 ? it.to : 0, parts: it.parts, part: it.part, speed: parseFloat(it.speed) || 1, kind: it.kind };
+}); }); });
+function customSrc(id) {
+  var found = null;
+  DAYS.forEach(function (d) { customOf(d.date).forEach(function (c) { if (c.id === id && c.type === 'video') found = c; }); });
+  if (!found) return null;
+  var v = ytId(found.url); if (!v) return null;
+  return { id: id, vid: v, url: found.url, title: found.title, start: 0, end: 0, parts: 1, part: 1, speed: 1, custom: true };
+}
+function srcOf(id) { return SRC[id] || customSrc(id); }
+function watchOf(id) { return (state.watch && state.watch[id]) || null; }
+
+function refreshWatch() {
+  $$('[data-watchfill]').forEach(function (f) {
+    var id = f.dataset.watchfill, w = watchOf(id);
+    var pct = w ? Math.max(0, Math.min(100, w.watchedPct || 0)) : 0;
+    if (isDone(id) && pct < 100 && w) pct = Math.max(pct, 90);
+    f.style.width = pct + '%';
+    var thumb = f.closest('.thumb');
+    var pill = thumb && thumb.querySelector('[data-watchpct]');
+    var res = thumb && thumb.querySelector('[data-resume]');
+    if (pill) { pill.hidden = !(pct > 0); pill.textContent = Math.round(pct) + '%'; }
+    if (res) {
+      var partial = w && pct >= 1 && pct < 90 && !isDone(id);
+      res.hidden = !partial;
+      if (partial) res.textContent = '▶ Resume ' + ms(w.lastSec || 0);
+    }
+    if (thumb) thumb.classList.toggle('watched-some', pct > 0);
+  });
+}
+
+var ytReady = false, ytLoading = false, ytQueue = [];
+function loadYT(cb) {
+  if (window.YT && window.YT.Player) { ytReady = true; cb(); return; }
+  ytQueue.push(cb);
+  if (ytLoading) return;
+  ytLoading = true;
+  var prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () { if (typeof prev === 'function') prev(); ytReady = true; var q = ytQueue; ytQueue = []; q.forEach(function (f) { f(); }); };
+  var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true;
+  sc.onerror = function () { toast('YouTube player load nahi hua. Internet check karo.'); };
+  document.head.appendChild(sc);
+}
+
+var player = null, playerOpen = false, curPlayId = null, curSrc = null, pollT = null, autoTimerFor = null, endedPart = false;
+var PSPEEDS = [1, 1.25, 1.5, 1.75, 2];
+var curSpeed = 1;
+
+function autoStartTimer(id) {
+  var t = tget(id);
+  if (t.finished) return;
+  if (t.running && activeId === id) return;
+  tStart(id);
+}
+function syncTimerButtons() { /* refreshTimers already updates labels */ }
+
+function openPlayer(id) {
+  var src = srcOf(id);
+  if (!src) { toast('Is video ka YouTube link nahi mila'); return; }
+  curPlayId = id; curSrc = src; endedPart = false;
+  curSpeed = src.speed || 1;
+  var modal = $('#playerModal');
+  modal.hidden = false; playerOpen = true;
+  document.body.classList.add('player-open');
+  $('#plTitle').textContent = (src.p ? src.p + ' #' + src.n + ' · ' : '') + src.title;
+  var meta = [];
+  if (src.parts > 1) meta.push('Part ' + src.part + '/' + src.parts + ' · ' + ms(src.start) + '–' + ms(src.end));
+  if (src.kind) meta.push(src.kind);
+  $('#plMeta').textContent = meta.join(' · ');
+  $('#plExt').href = src.url;
+  renderSpeedBtn();
+  updatePlayerProgress();
+  // timer auto-starts as soon as the video is opened
+  autoStartTimer(id);
+  refreshTimers();
+  loadYT(function () { createOrLoad(src); });
+}
+function createOrLoad(src) {
+  if (!playerOpen) return;
+  var w = watchOf(src.id);
+  var startAt = src.start || 0;
+  if (w && w.lastSec > startAt + 3 && (!src.end || w.lastSec < src.end - 5) && (w.watchedPct || 0) < 98) startAt = w.lastSec;
+  if (player && player.loadVideoById) {
+    try { player.loadVideoById({ videoId: src.vid, startSeconds: startAt }); return; } catch (e) {}
+  }
+  $('#plFrame').innerHTML = '<div id="ytHost"></div>';
+  try {
+    player = new YT.Player('ytHost', {
+      videoId: src.vid,
+      width: '100%', height: '100%',
+      playerVars: { autoplay: 1, start: Math.floor(startAt), rel: 0, modestbranding: 1, playsinline: 1, origin: location.origin },
+      events: { onReady: onPlReady, onStateChange: onPlState, onError: function () { toast('Ye video embed nahi ho paya. "YouTube ↗" se kholo.'); } }
+    });
+  } catch (e) { toast('Player start nahi hua'); }
+}
+function onPlReady(e) {
+  try { e.target.playVideo(); } catch (x) {}
+  applySpeed();
+}
+function applySpeed() {
+  if (!player || !player.setPlaybackRate) return;
+  try {
+    var rates = player.getAvailablePlaybackRates ? player.getAvailablePlaybackRates() : PSPEEDS;
+    var r = curSpeed;
+    if (rates && rates.indexOf(r) === -1) { // nearest available
+      r = rates.reduce(function (a, b) { return Math.abs(b - curSpeed) < Math.abs(a - curSpeed) ? b : a; }, rates[0]);
+    }
+    player.setPlaybackRate(r);
+  } catch (e) {}
+}
+function renderSpeedBtn() { $('#plSpeed').textContent = curSpeed + 'x' + (curSrc && curSpeed === curSrc.speed ? ' ✓' : ''); }
+$('#plSpeed').addEventListener('click', function () {
+  var i = PSPEEDS.indexOf(curSpeed);
+  curSpeed = PSPEEDS[(i + 1) % PSPEEDS.length];
+  applySpeed(); renderSpeedBtn();
+});
+
+function onPlState(e) {
+  var S = YT.PlayerState;
+  if (e.data === S.PLAYING) {
+    endedPart = false;
+    applySpeed();
+    if (curPlayId) autoStartTimer(curPlayId);
+    startPoll();
+    saveWatch();
+  } else if (e.data === S.PAUSED) {
+    saveWatch();
+    stopPoll();
+    // sync-pause the study timer
+    if (curPlayId && activeId === curPlayId && T[activeId] && T[activeId].running) { pauseActive(); refreshTimers(); }
+  } else if (e.data === S.ENDED) {
+    saveWatch(true);
+    stopPoll();
+  } else if (e.data === S.BUFFERING) {
+    startPoll();
+  }
+}
+function startPoll() { if (pollT) return; pollT = setInterval(function () { saveWatch(); }, 2000); }
+function stopPoll() { clearInterval(pollT); pollT = null; }
+
+function saveWatch(ended) {
+  if (!player || !curSrc || !curPlayId || !player.getCurrentTime) return;
+  var cur, dur;
+  try { cur = player.getCurrentTime() || 0; dur = player.getDuration() || 0; } catch (e) { return; }
+  var src = curSrc;
+  var start = src.start || 0, end = src.end || dur;
+  if (!end) return;
+  if (dur && end > dur) end = dur;
+  var pct;
+  var prevW = (state.watch && state.watch[curPlayId]) || {};
+  if (!ended && cur < 1 && (prevW.lastSec || 0) > 1) return; // player abhi resume point pe nahi pahuncha, purana progress mat mitao
+  if (ended && (!src.end || src.part === src.parts)) pct = 100;
+  else pct = Math.max(0, Math.min(100, (cur - start) / Math.max(1, end - start) * 100));
+  state.watch = state.watch || {};
+  var prev = state.watch[curPlayId] || {};
+  state.watch[curPlayId] = { lastSec: Math.round(cur), watchedPct: Math.round(Math.max(pct, ended ? pct : (prev.watchedPct || 0)) * 10) / 10, duration: Math.round(dur), updated: Date.now() };
+  saveSoon();
+  // split part: stop at part end
+  if (src.parts > 1 && src.part < src.parts && cur >= src.end && !endedPart) {
+    endedPart = true;
+    try { player.pauseVideo(); } catch (e) {}
+    state.watch[curPlayId].watchedPct = 100;
+    toast('Part ' + src.part + '/' + src.parts + ' khatam! 🎉');
+  }
+  if (state.watch[curPlayId].watchedPct >= 90 && !isDone(curPlayId)) {
+    state.ticks[curPlayId] = true; save(); refreshChecks(curPlayId); updateAll();
+    toast('Auto-ticked! ✅');
+  }
+  refreshWatch();
+  updatePlayerProgress();
+}
+function updatePlayerProgress() {
+  var w = curPlayId ? watchOf(curPlayId) : null;
+  var pct = w ? w.watchedPct || 0 : 0;
+  $('#plWatchFill').style.width = pct + '%';
+  var src = curSrc;
+  var txt = Math.round(pct) + '% dekha';
+  if (w && src) txt += ' · ' + ms(w.lastSec || 0) + ' / ' + ms(src.end || w.duration || 0);
+  $('#plWatchText').textContent = txt;
+}
+function closePlayer() {
+  saveWatch();
+  stopPoll();
+  try { if (player && player.pauseVideo) player.pauseVideo(); } catch (e) {}
+  playerOpen = false;
+  $('#playerModal').hidden = true;
+  document.body.classList.remove('player-open');
+  refreshWatch();
+  updateMini();
+}
+$('#plClose').addEventListener('click', closePlayer);
+$('#playerModal').addEventListener('click', function (e) { if (e.target.hasAttribute('data-plclose')) closePlayer(); });
+$('#plDone').addEventListener('click', function () {
+  if (!curPlayId) return;
+  state.ticks[curPlayId] = true; save(); refreshChecks(curPlayId); updateAll();
+  toast('Done ✅ Shabash!');
+  closePlayer();
+});
+$('#miniPlus').addEventListener('click', function () { if (activeId) tPlus(activeId); });
+$('#miniDone').addEventListener('click', function () { if (playerOpen && activeId === curPlayId) { closePlayer(); } });
+window.addEventListener('pagehide', function () { if (playerOpen) saveWatch(); save(); });
 
 /* ---------------- init ---------------- */
 (function init() {
