@@ -8,7 +8,7 @@ var $$ = function (s, r) { return Array.prototype.slice.call((r || document).que
 
 /* ---------------- state ---------------- */
 var state = load();
-function defaults() { return { v: 1, ticks: {}, notes: {}, tracked: {}, custom: {}, mute: false, openNotes: {}, watch: {} }; }
+function defaults() { return { v: 1, ticks: {}, notes: {}, tracked: {}, custom: {}, mute: false, openNotes: {}, watch: {}, timers: {} }; }
 function load() {
   var s = defaults();
   try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && typeof raw === 'object') { for (var k in s) if (raw[k] !== undefined) s[k] = raw[k]; } } catch (e) {}
@@ -118,7 +118,7 @@ function itemHTML(it) {
     if (it.parts > 1) meta.push('🎬 ' + ms(it.rawSec) + ' part · poora ' + ms(it.fullSec));
     else meta.push('🎬 ' + ms(it.fullSec));
     meta.push('⏱ ~' + Math.round(it.studySec / 60) + 'm study');
-    h += '<div class="item-meta"><span>' + meta.join('</span><span>') + '</span><button class="yt-link play-inline" type="button" data-play="' + esc(it.id) + '">▶ Play</button><a class="yt-link ext" href="' + esc(it.url) + '" target="_blank" rel="noopener">YouTube ↗</a></div>';
+    h += '<div class="item-meta"><span>' + meta.join('</span><span>') + '</span><button class="yt-link play-inline" type="button" data-play="' + esc(it.id) + '">▶ Play</button><a class="yt-link ext" data-ytout="' + esc(it.id) + '" href="' + esc(it.url) + '" target="_blank" rel="noopener">YouTube ↗</a></div>';
   }
   h += timerHTML(it.id);
   h += noteBlock(it.id, note, open, 'Is video ke baare mein 1-2 line note...');
@@ -137,8 +137,9 @@ function timerHTML(id) {
     '<div class="timer-side">' +
       '<div class="timer-row">' +
       '<button class="t-btn play" type="button" data-tplay="' + esc(id) + '">▶ Start</button>' +
-      '<button class="t-btn" type="button" data-treset="' + esc(id) + '" title="Reset" aria-label="Reset">↺</button>' +
+      '<button class="t-btn" type="button" data-treset="' + esc(id) + '" title="Timer reset" aria-label="Reset timer">↺ Reset</button>' +
       '<button class="t-btn" type="button" data-tplus="' + esc(id) + '">+5m</button>' +
+      '<button class="t-btn pip-btn" type="button" data-pip="' + esc(id) + '" title="Timer ko YouTube ke upar float karo">📌 Float</button>' +
       '</div>' +
       '<div class="t-bar"><div class="t-fill" data-tfill></div></div>' +
       '<div class="t-elapsed" data-telapsed></div>' +
@@ -158,7 +159,7 @@ function customHTML(c) {
     else h += thumbHTML({ art: ART_LINK, artCls: 'art-custom', badge: '🎬 Mera', badgeCls: 'b-custom' });
     h += '<div class="item-main"><label class="tick-wrap"><input type="checkbox" class="tick" data-tick="' + esc(c.id) + '"' + (done ? ' checked' : '') + ' aria-label="Tick karo"></label><div class="item-body">';
     h += '<div class="item-top"><span class="vn custom">🎬 Mera video</span><span class="badge note-has" data-notebadge' + (note ? '' : ' hidden') + '>📝</span>' + actions + '</div>';
-    if (vid) h += '<button class="item-title as-btn" type="button" data-play="' + esc(c.id) + '">' + esc(c.title) + '</button><div class="item-meta"><button class="yt-link play-inline" type="button" data-play="' + esc(c.id) + '">▶ Play</button><a class="yt-link ext" href="' + esc(c.url) + '" target="_blank" rel="noopener">YouTube ↗</a></div>';
+    if (vid) h += '<button class="item-title as-btn" type="button" data-play="' + esc(c.id) + '">' + esc(c.title) + '</button><div class="item-meta"><button class="yt-link play-inline" type="button" data-play="' + esc(c.id) + '">▶ Play</button><a class="yt-link ext" data-ytout="' + esc(c.id) + '" href="' + esc(c.url) + '" target="_blank" rel="noopener">YouTube ↗</a></div>';
     else if (c.url) h += '<a class="item-title" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.title) + '</a><div class="item-meta"><a class="yt-link ext" href="' + esc(c.url) + '" target="_blank" rel="noopener">🔗 Link kholo ↗</a></div>';
     else h += '<div class="item-title">' + esc(c.title) + '</div>';
     h += '<div class="item-meta"><span>⏱ ~' + (c.minutes || 30) + 'm study</span></div>';
@@ -382,23 +383,75 @@ function tget(id) {
 }
 function tLeft(id) { var t = tget(id); return t.running ? Math.max(0, (t.endAt - Date.now()) / 1000) : t.left; }
 function tElapsed(id) { var t = tget(id); return t.elapsed + (t.running ? (t.left - tLeft(id)) : 0); }
+function persistTimers() {
+  var o = {};
+  Object.keys(T).forEach(function (k) {
+    var t = T[k], base = studySecOf(k);
+    var left = t.running ? Math.max(0, (t.endAt - Date.now()) / 1000) : t.left;
+    var el = t.elapsed + (t.running ? Math.max(0, t.left - left) : 0);
+    if (Math.abs(left - base) < 1 && el < 1 && Math.abs(t.total - base) < 1 && !t.finished) return;
+    o[k] = { total: Math.round(t.total), left: Math.round(left), elapsed: Math.round(el), finished: !!t.finished };
+  });
+  state.timers = o;
+  saveSoon();
+}
+function restoreTimers() {
+  var o = state.timers || {};
+  Object.keys(o).forEach(function (k) {
+    var p = o[k] || {};
+    T[k] = { total: +p.total || studySecOf(k), left: Math.max(0, +p.left || 0), elapsed: Math.max(0, +p.elapsed || 0), running: false, endAt: 0, finished: !!p.finished };
+  });
+}
+/* Stop EVERY timer except keep (keep = null stops all). Guarantees one running timer. */
+function stopAllExcept(keep) {
+  Object.keys(T).forEach(function (k) {
+    var t = T[k];
+    if (k !== keep && t.running) {
+      var left = Math.max(0, (t.endAt - Date.now()) / 1000);
+      t.elapsed += Math.max(0, t.left - left); t.left = left; t.running = false;
+    }
+  });
+}
 function pauseActive() {
   if (activeId && T[activeId] && T[activeId].running) {
-    var t = T[activeId]; var left = tLeft(activeId); t.elapsed += t.left - left; t.left = left; t.running = false;
+    var t = T[activeId]; var left = tLeft(activeId); t.elapsed += t.left - left; t.left = left;
   }
+  stopAllExcept(null);
 }
 function tStart(id) {
   var t = tget(id);
-  if (t.finished && t.left <= 0) { t.left = t.total; t.finished = false; }
-  if (activeId && activeId !== id) pauseActive();
+  stopAllExcept(id);
+  if (activeId && activeId !== id) activeId = null;
+  if (t.finished && t.left <= 0) { t.left = t.total; t.finished = false; t.elapsed = 0; }
   unlockAudio();
-  t.running = true; t.endAt = Date.now() + t.left * 1000; activeId = id;
+  if (!t.running) { t.running = true; t.endAt = Date.now() + t.left * 1000; }
+  activeId = id;
+  persistTimers();
   refreshTimers();
 }
-function tPause(id) { if (activeId === id) pauseActive(); refreshTimers(); }
-function tReset(id) { var t = tget(id); if (activeId === id) { pauseActive(); } var s = studySecOf(id); t.total = s; t.left = s; t.elapsed = 0; t.running = false; t.finished = false; if (activeId === id) activeId = null; refreshTimers(); }
-function tPlus(id) { var t = tget(id); if (activeId === id && t.running) { pauseActive(); t.left += 300; t.total += 300; t.finished = false; t.running = true; t.endAt = Date.now() + t.left * 1000; } else { t.left += 300; t.total += 300; t.finished = false; } refreshTimers(); }
-function tDone(id) { var t = tget(id); if (activeId === id) pauseActive(); state.ticks[id] = true; save(); activeId = null; refreshChecks(id); updateAll(); refreshTimers(); toast('Done ✅ Shabash!'); }
+function tPause(id) {
+  if (T[id] && T[id].running) { var t = T[id]; var left = tLeft(id); t.elapsed += t.left - left; t.left = left; t.running = false; }
+  persistTimers(); refreshTimers();
+}
+function tReset(id) {
+  var t = tget(id);
+  var s = studySecOf(id);
+  t.running = false; t.total = s; t.left = s; t.elapsed = 0; t.finished = false; t.endAt = 0;
+  if (activeId === id) activeId = null;
+  persistTimers();
+  refreshTimers();
+  toast('↺ Timer reset');
+}
+function tPlus(id) {
+  var t = tget(id);
+  var wasRunning = t.running && activeId === id;
+  if (wasRunning) { var left = tLeft(id); t.elapsed += t.left - left; t.left = left; t.running = false; }
+  t.left += 300; t.total += 300; t.finished = false;
+  if (wasRunning) { stopAllExcept(id); t.running = true; t.endAt = Date.now() + t.left * 1000; activeId = id; }
+  persistTimers();
+  refreshTimers();
+}
+function tDone(id) { if (T[id]) { if (T[id].running) { var left = tLeft(id); T[id].elapsed += T[id].left - left; T[id].left = left; } T[id].running = false; } if (activeId === id) activeId = null; state.ticks[id] = true; save(); refreshChecks(id); updateAll(); persistTimers(); refreshTimers(); toast('Done ✅ Shabash!'); }
 
 function refreshChecks(id) {
   $$('[data-tick="' + cssq(id) + '"]').forEach(function (c) { c.checked = isDone(id); var it = c.closest('.item'); if (it) it.classList.toggle('checked', isDone(id)); });
@@ -425,8 +478,15 @@ function refreshTimers() {
     el.querySelector('[data-telapsed]').innerHTML = (t.finished ? '<span class="t-fin">⏰ Time khatam!</span> ' : '') + '<span>⏳ ' + mmss(elp) + '</span><span>📊 ' + Math.round(tracked / 60) + 'm</span><span>🎯 ~' + Math.round(studySecOf(id) / 60) + 'm</span>';
   });
   updateMini();
+  if (typeof renderPip === 'function') renderPip();
 }
 setInterval(function () {
+  // safety: never let more than one timer run
+  var runningIds = Object.keys(T).filter(function (k) { return T[k].running; });
+  if (runningIds.length > 1 || (runningIds.length === 1 && runningIds[0] !== activeId)) {
+    var keep = (activeId && T[activeId] && T[activeId].running) ? activeId : runningIds[0];
+    stopAllExcept(keep); activeId = keep;
+  }
   if (!activeId) return;
   var t = T[activeId]; if (!t || !t.running) return;
   var id = activeId;
@@ -439,7 +499,9 @@ setInterval(function () {
     chime();
     toast('⏰ Time khatam! ' + (ITEMS[id] ? ITEMS[id].title : '').slice(0, 50));
     try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+    persistTimers();
   }
+  if (Math.round(state.tracked[id] || 0) % 5 === 0) persistTimers();
   refreshTimers();
   if (Math.round(state.tracked[id]) % 30 === 0) updateFocusOnly();
 }, 1000);
@@ -520,9 +582,15 @@ track.addEventListener('input', function (e) {
 });
 track.addEventListener('click', function (e) {
   var b;
+  var yx = e.target.closest('a[data-ytout]');
+  if (yx) { // user gesture: start this video's timer + float PiP, YouTube opens in new tab as usual
+    try { var yid = yx.dataset.ytout; var yt = tget(yid); if (!(yt.running && activeId === yid)) tStart(yid); openPip(); } catch (err) {}
+    return;
+  }
   if ((b = e.target.closest('[data-play]'))) { openPlayer(b.dataset.play); return; }
   if ((b = e.target.closest('[data-tplay]'))) { var id = b.dataset.tplay; if (T[id] && T[id].running) tPause(id); else tStart(id); return; }
   if ((b = e.target.closest('[data-treset]'))) { tReset(b.dataset.treset); return; }
+  if ((b = e.target.closest('[data-pip]'))) { var pid = b.dataset.pip; var pt = tget(pid); if (!(pt.running && activeId === pid) && !pt.finished) tStart(pid); else { activeId = activeId || pid; } openPip(); return; }
   if ((b = e.target.closest('[data-tplus]'))) { tPlus(b.dataset.tplus); return; }
   if ((b = e.target.closest('[data-notetoggle]'))) {
     var nid = b.dataset.notetoggle; state.openNotes[nid] = !state.openNotes[nid]; saveSoon();
@@ -927,8 +995,116 @@ $('#plDone').addEventListener('click', function () {
   closePlayer();
 });
 $('#miniPlus').addEventListener('click', function () { if (activeId) tPlus(activeId); });
+$('#miniReset').addEventListener('click', function () { if (activeId) tReset(activeId); });
+$('#miniPip').addEventListener('click', function () { openPip(); });
+$('#plExt').addEventListener('click', function () { try { if (curPlayId) { var t = tget(curPlayId); if (!(t.running && activeId === curPlayId)) tStart(curPlayId); openPip(); } } catch (e) {} });
 $('#miniDone').addEventListener('click', function () { if (playerOpen && activeId === curPlayId) { closePlayer(); } });
 window.addEventListener('pagehide', function () { if (playerOpen) saveWatch(); save(); });
+
+
+/* ---------------- Always-on-top floating PiP timer ---------------- */
+var pipWin = null, pipMode = null, pipCanvas = null, pipVideo = null, pipRaf = 0;
+function pipState() {
+  var id = activeId;
+  if (!id || !T[id]) return null;
+  var t = T[id], it = ITEMS[id] || {};
+  var left = tLeft(id), rem = t.total ? left / t.total : 1;
+  return { id: id, title: (it.p ? it.p + ' #' + it.n + ' · ' : '') + (it.title || id), left: left, rem: rem,
+    running: !!t.running, finished: !!t.finished, elapsed: tElapsed(id),
+    zone: t.finished || rem <= 0.2 ? 'hot' : rem <= 0.5 ? 'warn' : 'ok',
+    color: (t.finished || rem <= 0.2) ? '#fb6a5b' : rem <= 0.5 ? '#fbbf24' : '#34d399' };
+}
+function pipAct(act) {
+  if (!activeId) return;
+  if (act === 'toggle') { if (T[activeId] && T[activeId].running) tPause(activeId); else tStart(activeId); }
+  else if (act === 'reset') tResetKeep(activeId);
+  else if (act === 'plus') tPlus(activeId);
+  else if (act === 'done') tDone(activeId);
+  renderPip();
+}
+function tResetKeep(id) { tReset(id); activeId = id; refreshTimers(); } // keep sticky/pip showing the reset timer
+var PIP_CSS = 'html,body{margin:0;height:100%;background:#0b0b10;color:#fff;font-family:-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}' +
+ '.w{height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:10px 12px;gap:8px;background:radial-gradient(300px 160px at 100% 0%,rgba(139,124,255,.25),transparent 70%),#0b0b10}' +
+ '.ti{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9cbd8}' +
+ '.m{display:flex;align-items:center;gap:12px;flex:1;min-height:0}' +
+ '.r{position:relative;width:78px;height:78px;flex:none}.r svg{width:100%;height:100%;transform:rotate(-90deg)}' +
+ '.r circle{fill:none;stroke-width:7}.bg{stroke:#262633}.fg{stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .4s}' +
+ '.rl{position:absolute;inset:0;display:grid;place-content:center;font-size:11px;color:#9a9cb0}' +
+ '.big{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}' +
+ '.sub{font-size:11px;color:#9a9cb0;margin-top:3px}' +
+ '.bar{height:5px;border-radius:99px;background:#262633;overflow:hidden}.bar i{display:block;height:100%;transition:width .9s linear,background .4s}' +
+ '.b{display:flex;gap:6px}.b button{flex:1;border:1px solid #2c2c3a;background:#1b1b26;color:#fff;border-radius:10px;padding:6px 4px;font-weight:800;font-size:12px;cursor:pointer}' +
+ '.b button.p{background:linear-gradient(135deg,#8b7cff,#c084fc);border-color:transparent}';
+function openDocPip() {
+  return window.documentPictureInPicture.requestWindow({ width: 330, height: 190 }).then(function (w) {
+    pipWin = w; pipMode = 'doc';
+    var d = w.document;
+    d.title = 'Study Timer';
+    var st = d.createElement('style'); st.textContent = PIP_CSS; d.head.appendChild(st);
+    d.body.innerHTML = '<div class="w"><div class="ti" id="pTi"></div><div class="m"><div class="r"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" id="pFg" cx="32" cy="32" r="26" stroke-dasharray="163.36"/></svg><div class="rl" id="pPct"></div></div>' +
+      '<div><div class="big" id="pBig">--:--</div><div class="sub" id="pSub"></div></div></div>' +
+      '<div class="bar"><i id="pBar"></i></div>' +
+      '<div class="b"><button class="p" data-a="toggle" id="pTog">⏸</button><button data-a="reset">↺ Reset</button><button data-a="plus">+5m</button><button data-a="done">✓ Done</button></div></div>';
+    d.body.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (b) pipAct(b.dataset.a); });
+    w.addEventListener('pagehide', function () { pipWin = null; pipMode = null; });
+    renderPip();
+  });
+}
+function ensureCanvasPip() {
+  if (pipVideo) return;
+  pipCanvas = document.createElement('canvas'); pipCanvas.width = 320; pipCanvas.height = 160;
+  pipVideo = document.createElement('video'); pipVideo.muted = true; pipVideo.playsInline = true; pipVideo.setAttribute('playsinline', '');
+  pipVideo.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;bottom:0';
+  document.body.appendChild(pipVideo);
+  pipVideo.srcObject = pipCanvas.captureStream(4);
+  pipVideo.addEventListener('leavepictureinpicture', function () { pipMode = null; cancelAnimationFrame(pipRaf); });
+}
+function drawCanvasPip() {
+  if (!pipCanvas) return;
+  var c = pipCanvas.getContext('2d'), s = pipState();
+  c.fillStyle = '#0b0b10'; c.fillRect(0, 0, 320, 160);
+  if (!s) { c.fillStyle = '#9a9cb0'; c.font = 'bold 18px sans-serif'; c.fillText('Koi timer active nahi', 70, 86); return; }
+  c.fillStyle = '#c9cbd8'; c.font = 'bold 13px sans-serif';
+  var ti = s.title.length > 38 ? s.title.slice(0, 37) + '…' : s.title; c.fillText(ti, 14, 24);
+  var cx = 62, cy = 92, r = 40;
+  c.lineWidth = 9; c.strokeStyle = '#262633'; c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke();
+  c.strokeStyle = s.color; c.lineCap = 'round'; c.beginPath(); c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * s.rem); c.stroke();
+  c.fillStyle = '#fff'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center'; c.fillText(Math.round(s.rem * 100) + '%', cx, cy + 8); c.textAlign = 'left';
+  c.fillStyle = s.color; c.font = '900 46px sans-serif'; c.fillText(mmss(s.left), 122, 104);
+  c.fillStyle = '#9a9cb0'; c.font = '12px sans-serif'; c.fillText((s.finished ? 'Time khatam!' : s.running ? 'chal raha hai' : 'paused') + ' · ' + mmss(s.elapsed) + ' hua', 124, 126);
+  c.fillStyle = '#262633'; c.fillRect(14, 146, 292, 6); c.fillStyle = s.color; c.fillRect(14, 146, 292 * (1 - s.rem), 6);
+}
+function canvasLoop() { if (pipMode !== 'canvas') return; drawCanvasPip(); pipRaf = requestAnimationFrame(canvasLoop); }
+function openCanvasPip() {
+  if (!document.pictureInPictureEnabled || !HTMLCanvasElement.prototype.captureStream) return Promise.reject(new Error('no pip'));
+  ensureCanvasPip();
+  drawCanvasPip();
+  return pipVideo.play().then(function () { return pipVideo.requestPictureInPicture(); }).then(function () { pipMode = 'canvas'; canvasLoop(); });
+}
+function openPip() {
+  try {
+    if (pipMode === 'doc' && pipWin && !pipWin.closed) { renderPip(); return Promise.resolve(); }
+    if (pipMode === 'canvas' && document.pictureInPictureElement) { return Promise.resolve(); }
+    if ('documentPictureInPicture' in window) {
+      return openDocPip().catch(function () { return openCanvasPip().catch(function () {}); });
+    }
+    return openCanvasPip().catch(function () { toast('Is browser mein floating timer support nahi hai'); });
+  } catch (e) { return Promise.resolve(); }
+}
+function renderPip() {
+  if (pipMode === 'canvas') { drawCanvasPip(); return; }
+  if (pipMode !== 'doc' || !pipWin || pipWin.closed) return;
+  var d = pipWin.document, s = pipState();
+  var g = function (i) { return d.getElementById(i); };
+  if (!s) { g('pTi').textContent = 'Koi timer active nahi'; g('pBig').textContent = '--:--'; return; }
+  g('pTi').textContent = s.title;
+  g('pBig').textContent = mmss(s.left); g('pBig').style.color = s.color;
+  g('pSub').textContent = (s.finished ? '⏰ Time khatam!' : s.running ? '▶ chal raha hai' : '⏸ paused') + ' · ' + mmss(s.elapsed) + ' hua';
+  g('pFg').style.stroke = s.color; g('pFg').style.strokeDashoffset = (RING_C * (1 - s.rem)).toFixed(2);
+  g('pPct').textContent = Math.round(s.rem * 100) + '%';
+  g('pBar').style.width = ((1 - s.rem) * 100) + '%'; g('pBar').style.background = s.color;
+  g('pTog').textContent = s.running ? '⏸ Pause' : '▶ Resume';
+}
 
 /* ---------------- init ---------------- */
 (function init() {
@@ -937,6 +1113,7 @@ window.addEventListener('pagehide', function () { if (playerOpen) saveWatch(); s
   DAYS.forEach(function (d, i) { if (d.date === t) idx = i; });
   if (m) idx = +m[1] - 1;
   cur = idx >= 0 && idx < 9 ? idx : 0;
+  restoreTimers();
   renderAll();
 })();
 })();

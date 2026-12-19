@@ -358,3 +358,6 @@ body.player-open .mini-timer { bottom:calc(12px + env(safe-area-inset-bottom)); 
   .mini-time b { font-size:19px; }
   .player-card { border-radius:14px; }
 }
+
+#miniReset { white-space:nowrap; }
+@media (max-width:420px) { .mini-body { gap:5px; } .mini-body .btn.small { padding:5px 7px; font-size:12px; } }
